@@ -60,7 +60,7 @@ Detailed contribution rules will live in `CONTRIBUTING.md` (issue [#12](issues/1
 ## CI/CD
 
 - `.github/workflows/ci.yml` runs `cargo fmt --check`, `cargo clippy -D warnings`, `cargo test` and the Svelte `check` and `build` scripts on pull requests and pushes to `main`. Jobs emit a skip notice until the scaffold from issue [#1](issues/1) exists.
-- `.github/workflows/sonarcloud.yml` scans the SonarCloud project `rodabarbosa_REST_Debug` (organization `rodabarbosa`) and waits for the quality gate. It requires the repository secret `SONAR_TOKEN`, set with `gh secret set SONAR_TOKEN`. The scan is skipped on pull requests from forks and while no analyzable sources exist. Analysis settings live in `sonar-project.properties`.
+- `.github/workflows/sonarcloud.yml` scans the SonarCloud project `rodabarbosa_REST_Debug` (organization `rodabarbosa`) and waits for the quality gate. It requires the repository secret `SONAR_TOKEN`, set with `gh secret set SONAR_TOKEN` (issue [#16](issues/16)). The scan is skipped on pull requests from forks and while no analyzable sources exist. Analysis settings live in `sonar-project.properties`.
 - Copilot code review runs on pull requests targeting `main` through the `Copilot code review` repository ruleset (including pushes to PR branches). Do not weaken the ruleset without explicit approval.
 - Required status checks are not wired into branch protection yet; that is tracked in issue [#11](issues/11).
 

@@ -16,7 +16,7 @@
 - No Cargo workspace, package manifest, CI workflow or build/test/lint/typecheck config exists yet. Do not invent commands; the scaffold is issue [#1](issues/1).
 - `main` is the default branch and is protected: pull request required, conversation resolution required, direct pushes, force pushes and deletions blocked. Only the owner has write access, so only the owner can merge PRs. Use a topic branch and a PR.
 - Tags can only be created or deleted by the owner (`Owner-only tags` ruleset). Releases require write access, which only the owner has; never grant write access to another collaborator.
-- Work not completed in a session must be filed as a GitHub issue with a clear English problem description. Current outstanding work: issues [#1](issues/1)–[#14](issues/14).
+- Work not completed in a session must be filed as a GitHub issue with a clear English problem description. Current outstanding work: issues [#1](issues/1)–[#16](issues/16).
 
 ## Working rules
 
@@ -31,5 +31,5 @@
 ## References
 
 - `README.md` — product vision, stack, conventions and roadmap.
-- `issues/1`–`issues/14` — authoritative list of outstanding work.
+- `issues/1`–`issues/16` — authoritative list of outstanding work.
 - `docs/decisions/` — ADRs, to be created by issue #2.
