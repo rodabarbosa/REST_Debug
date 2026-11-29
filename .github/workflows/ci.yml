@@ -56,7 +56,7 @@ jobs:
 
       - name: Skip notice
         if: steps.cargo.outputs.present == 'false'
-        run: echo "::notice::No Cargo.toml found; Rust checks skipped (issue #1)."
+        run: echo "::notice::No Cargo.toml found; Rust checks skipped (issue 1)."
 
   svelte:
     name: Svelte checks
@@ -109,4 +109,4 @@ jobs:
 
       - name: Skip notice
         if: steps.node.outputs.present == 'false'
-        run: echo "::notice::No package.json found; Svelte checks skipped (issue #1)."
+        run: echo "::notice::No package.json found; Svelte checks skipped (issue 1)."
