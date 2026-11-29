@@ -2,7 +2,7 @@
 
 A cross-platform desktop client for exploring, testing and debugging APIs — REST, gRPC and SOAP/WSDL — inspired by Insomnia.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) · [Issues](https://github.com/rodabarbosa/REST_Debug/issues)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) · [Issues](https://github.com/rodabarbosa/REST_Debug/issues) · [SonarCloud](https://sonarcloud.io/project/overview?id=rodabarbosa_REST_Debug)
 
 > **Status:** the repository is being rebuilt from a legacy Qt/C++ prototype. The Rust + Tauri + Svelte foundation is not in place yet. Do not assume a build or test command exists; see the [Roadmap](#roadmap) and issue [#1](issues/1) before writing code.
 
@@ -60,7 +60,8 @@ Detailed contribution rules will live in `CONTRIBUTING.md` (issue [#12](issues/1
 ## CI/CD
 
 - `.github/workflows/ci.yml` runs `cargo fmt --check`, `cargo clippy -D warnings`, `cargo test` and the Svelte `check` and `build` scripts on pull requests and pushes to `main`. Jobs emit a skip notice until the scaffold from issue [#1](issues/1) exists.
-- `.github/workflows/sonarcloud.yml` scans the SonarCloud project `rodabarbosa_REST_Debug` (organization `rodabarbosa`) and waits for the quality gate. It requires the repository secret `SONAR_TOKEN`, set with `gh secret set SONAR_TOKEN` (issue [#16](issues/16)). The scan is skipped on pull requests from forks and while no analyzable sources exist. Analysis settings live in `sonar-project.properties`.
+- **Code quality:** this project is registered on [SonarCloud](https://sonarcloud.io/project/overview?id=rodabarbosa_REST_Debug) as project `rodabarbosa_REST_Debug` in organization `rodabarbosa`. It is the authoritative source for code health: open issues, code smells, duplication, coverage and quality gate status. Review it before starting a fix and after verification on every change; file unresolved findings as GitHub issues with clear English descriptions.
+- `.github/workflows/sonarcloud.yml` scans that SonarCloud project and waits for the quality gate. It requires the repository secret `SONAR_TOKEN`, set with `gh secret set SONAR_TOKEN` (issue [#16](issues/16)). The scan is skipped on pull requests from forks and while no analyzable sources exist. Analysis settings live in `sonar-project.properties`.
 - Copilot code review runs on pull requests targeting `main` through the `Copilot code review` repository ruleset (including pushes to PR branches). Do not weaken the ruleset without explicit approval.
 - Required status checks are not wired into branch protection yet; that is tracked in issue [#11](issues/11).
 
@@ -82,6 +83,7 @@ Detailed contribution rules will live in `CONTRIBUTING.md` (issue [#12](issues/1
 | 12 | Contribution standards and AI policy | [#12](issues/12) |
 | 13 | Test strategy and acceptance criteria | [#13](issues/13) |
 | 14 | Remove legacy Qt/C++ prototype files | [#14](issues/14) |
+| 16 | Configure `SONAR_TOKEN` for SonarCloud analysis | [#16](issues/16) |
 
 ## License
 

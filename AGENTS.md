@@ -25,11 +25,13 @@
 - AI-assisted work is allowed, but generated code must pass the same review and verification as human code and follow these rules.
 - Update `README.md` and any affected docs in the same change when code changes behavior; if nothing applies, say so explicitly.
 - Once verification commands exist, run lint, type-check and tests and report real output before declaring a change done. Self-reporting is not evidence.
-- CI lives in `.github/workflows/ci.yml` (Rust + Svelte; jobs skip with a notice until issue #1 is done) and `.github/workflows/sonarcloud.yml` (SonarCloud project `rodabarbosa_REST_Debug`; requires the `SONAR_TOKEN` secret, skips fork PRs and repos without analyzable sources). Analysis settings are in `sonar-project.properties`.
+- Code health is tracked on [SonarCloud](https://sonarcloud.io/project/overview?id=rodabarbosa_REST_Debug): project key `rodabarbosa_REST_Debug`, organization `rodabarbosa`. CI lives in `.github/workflows/ci.yml` (Rust + Svelte; jobs skip with a notice until issue #1 is done) and `.github/workflows/sonarcloud.yml` (requires the `SONAR_TOKEN` secret, skips fork PRs and repos without analyzable sources). Analysis settings are in `sonar-project.properties`.
 - Copilot code review runs on pull requests targeting `main` through the `Copilot code review` repository ruleset. Do not weaken branch protection or the rulesets without explicit approval.
+- For every fix or change, consult SonarCloud (UI or API with project key `rodabarbosa_REST_Debug`) for open issues and health signals — quality gate, coverage, code smells and duplication — both before starting and after verification. Unresolved SonarCloud findings must be filed as GitHub issues with clear English problem descriptions and linked from the related change; never dismiss them by silently lowering quality gates or adding exclusions.
 
 ## References
 
 - `README.md` — product vision, stack, conventions and roadmap.
+- [SonarCloud project](https://sonarcloud.io/project/overview?id=rodabarbosa_REST_Debug) — code health, issues and quality gate.
 - `issues/1`–`issues/16` — authoritative list of outstanding work.
 - `docs/decisions/` — ADRs, to be created by issue #2.
