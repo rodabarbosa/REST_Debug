@@ -1,0 +1,231 @@
+/* req-0001 · RF-009 · RN-022 · CA-013 — Semantic design tokens of the application.
+ *
+ * This is the only file allowed to carry raw colour literals: every other
+ * source file must consume the semantic tokens declared here.
+ *
+ * The `system` appearance is not a separate block: `src/lib/theme/theme.ts`
+ * resolves it to `light` or `dark` and writes the result on the
+ * `data-theme` attribute of the root element.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Palette primitives — light appearance. */
+  --palette-slate-50: #f8fafc;
+  --palette-slate-100: #f1f5f9;
+  --palette-slate-200: #e2e8f0;
+  --palette-slate-300: #cbd5e1;
+  --palette-slate-400: #94a3b8;
+  --palette-slate-500: #64748b;
+  --palette-slate-600: #475569;
+  --palette-slate-700: #334155;
+  --palette-slate-800: #1e293b;
+  --palette-slate-900: #0f172a;
+  --palette-slate-950: #020617;
+  --palette-neutral-0: #ffffff;
+  --palette-neutral-1000: #000000;
+  --palette-blue-50: #eff6ff;
+  --palette-blue-100: #dbeafe;
+  --palette-blue-500: #2f6df6;
+  --palette-blue-600: #1d5ce0;
+  --palette-blue-700: #1e49b3;
+  --palette-blue-800: #1e40af;
+  --palette-red-100: #fee2e2;
+  --palette-red-500: #dc2626;
+  --palette-red-600: #b91c1c;
+  --palette-green-100: #dcfce7;
+  --palette-green-700: #15803d;
+  --palette-green-800: #166534;
+  --palette-amber-100: #fef3c7;
+  --palette-amber-700: #b45309;
+  --palette-amber-800: #92400e;
+
+  /* Semantic colours — light appearance. */
+  --color-bg: var(--palette-slate-50);
+  --color-surface: var(--palette-neutral-0);
+  --color-surface-raised: var(--palette-slate-50);
+  --color-surface-sunken: var(--palette-slate-200);
+  --color-surface-disabled: var(--palette-slate-200);
+  --color-border: var(--palette-slate-200);
+  --color-border-strong: var(--palette-slate-300);
+  --color-border-control: var(--palette-slate-500);
+  --color-border-disabled: var(--palette-slate-500);
+  --color-text: var(--palette-slate-900);
+  --color-text-muted: var(--palette-slate-600);
+  --color-text-inverted: var(--palette-neutral-0);
+  --color-text-on-accent: var(--palette-neutral-0);
+  --color-text-on-danger: var(--palette-neutral-0);
+  --color-text-disabled: var(--palette-slate-400);
+  --color-accent: var(--palette-blue-500);
+  --color-accent-hover: var(--palette-blue-600);
+  --color-accent-soft: var(--palette-blue-50);
+  --color-accent-text: var(--palette-blue-700);
+  --color-danger: var(--palette-red-500);
+  --color-danger-hover: var(--palette-red-600);
+  --color-danger-soft: var(--palette-red-100);
+  --color-success: var(--palette-green-700);
+  --color-success-hover: var(--palette-green-800);
+  --color-success-soft: var(--palette-green-100);
+  --color-warning: var(--palette-amber-700);
+  --color-warning-hover: var(--palette-amber-800);
+  --color-warning-soft: var(--palette-amber-100);
+  --color-info: var(--palette-blue-700);
+  --color-info-hover: var(--palette-blue-800);
+  --color-info-soft: var(--palette-blue-50);
+  --color-focus-ring: var(--palette-slate-900);
+  --color-selection: var(--palette-blue-100);
+  --color-code-bg: var(--palette-slate-100);
+  --color-scrollbar-track: var(--palette-slate-100);
+  --color-scrollbar-thumb: var(--palette-slate-400);
+
+  /* Spacing scale — contiguous 4px ladder against the unmodified 16px root (§7.1). */
+  --space-0: 0rem;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 2.5rem;
+  --space-8: 3rem;
+  --space-9: 4rem;
+  --space-10: 5rem;
+
+  /* Radii. */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-full: 9999px;
+
+  /* Typography — six-step symmetric scale (§6.2–§6.4). */
+  --font-family: system-ui, -apple-system, "Segoe UI", roboto, "Helvetica Neue", arial, sans-serif;
+  --font-family-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", menlo, consolas, monospace;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.8125rem;
+  --font-size-md: 0.9375rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 600;
+  --line-height: var(--line-height-normal);
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.6;
+
+  /* Control and interaction geometry. */
+  --border-width: 1px;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --control-height-sm: 1.75rem;
+  --control-height-md: 2.25rem;
+  --control-height-lg: 2.75rem;
+  --duration-fast: 120ms;
+  --duration-normal: 200ms;
+  --duration-slow: 320ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --z-base: 0;
+  --z-raised: 10;
+  --z-sticky: 20;
+  --z-overlay: 100;
+  --z-dropdown: 200;
+  --z-modal: 1000;
+  --z-toast: 1100;
+  --z-tooltip: 1200;
+
+  /* Elevation — derived from the neutral ramp. */
+  --shadow-sm: 0 1px 2px color-mix(in srgb, var(--palette-slate-900) 8%, transparent);
+  --shadow-md: 0 4px 12px color-mix(in srgb, var(--palette-slate-900) 12%, transparent);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Palette primitives — dark appearance. */
+  --palette-slate-50: #020617;
+  --palette-slate-100: #0f172a;
+  --palette-slate-200: #1e293b;
+  --palette-slate-300: #334155;
+  --palette-slate-400: #64748b;
+  --palette-slate-500: #94a3b8;
+  --palette-slate-700: #cbd5e1;
+  --palette-slate-800: #e2e8f0;
+  --palette-slate-900: #f1f5f9;
+  --palette-slate-950: #f8fafc;
+  --palette-neutral-0: #0f172a;
+  --palette-neutral-1000: #ffffff;
+  --palette-blue-50: #172554;
+  --palette-blue-100: #1e3a8a;
+  --palette-blue-500: #60a5fa;
+  --palette-blue-600: #93c5fd;
+  --palette-blue-700: #bfdbfe;
+  --palette-blue-800: #dbeafe;
+  --palette-red-100: #450a0a;
+  --palette-red-500: #f87171;
+  --palette-red-600: #fca5a5;
+  --palette-green-100: #14532d;
+  --palette-green-500: #4ade80;
+  --palette-green-400: #86efac;
+  --palette-amber-300: #fcd34d;
+  --palette-amber-400: #fbbf24;
+  --palette-amber-950: #451a03;
+
+  /* Semantic colours — dark appearance. */
+  --color-bg: var(--palette-slate-50);
+  --color-surface: var(--palette-slate-100);
+  --color-surface-raised: var(--palette-slate-300);
+  --color-surface-sunken: var(--palette-slate-200);
+  --color-surface-disabled: var(--palette-slate-200);
+  --color-border: var(--palette-slate-200);
+  --color-border-strong: var(--palette-slate-300);
+  --color-border-control: var(--palette-slate-400);
+  --color-border-disabled: var(--palette-slate-500);
+  --color-text: var(--palette-slate-900);
+  --color-text-muted: var(--palette-slate-500);
+  --color-text-inverted: var(--palette-slate-950);
+  --color-text-on-accent: var(--palette-slate-50);
+  --color-text-on-danger: var(--palette-slate-50);
+  --color-text-disabled: var(--palette-slate-400);
+  --color-accent: var(--palette-blue-500);
+  --color-accent-hover: var(--palette-blue-600);
+  --color-accent-soft: var(--palette-blue-50);
+  --color-accent-text: var(--palette-blue-500);
+  --color-danger: var(--palette-red-500);
+  --color-danger-hover: var(--palette-red-600);
+  --color-danger-soft: var(--palette-red-100);
+  --color-success: var(--palette-green-500);
+  --color-success-hover: var(--palette-green-400);
+  --color-success-soft: var(--palette-green-100);
+  --color-warning: var(--palette-amber-400);
+  --color-warning-hover: var(--palette-amber-300);
+  --color-warning-soft: var(--palette-amber-950);
+  --color-info: var(--palette-blue-500);
+  --color-info-hover: var(--palette-blue-600);
+  --color-info-soft: var(--palette-blue-50);
+  --color-focus-ring: var(--palette-neutral-1000);
+  --color-selection: var(--palette-blue-100);
+  --color-code-bg: var(--palette-slate-200);
+  --color-scrollbar-track: var(--palette-slate-200);
+  --color-scrollbar-thumb: var(--palette-slate-400);
+
+  /* Elevation — derived from the neutral ramp. */
+  --shadow-sm: 0 1px 2px color-mix(in srgb, var(--palette-slate-50) 50%, transparent);
+  --shadow-md: 0 4px 12px color-mix(in srgb, var(--palette-slate-50) 60%, transparent);
+}
+
+/* Global reduced-motion contract (§9:434-446). Pure CSS: no runtime hook needed. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

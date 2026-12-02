@@ -1,3 +1,9 @@
+# req-0001 · CA-009 · CA-013 — Continuous integration of the REST Debug project.
+#
+# The Rust job runs the format, lint and test gates of the workspace; the
+# Svelte job runs the type checker, the build, the catalog and token audits
+# and the browser acceptance tests.
+
 name: CI
 
 on:
@@ -15,13 +21,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Locate Cargo manifest
         id: cargo
         shell: bash
         run: |
-          manifest=$(find . -name Cargo.toml -not -path './target/*' -not -path './node_modules/*' -print -quit)
+          if [ -f Cargo.toml ]; then
+            manifest=./Cargo.toml
+          else
+            manifest=$(find . -name Cargo.toml -not -path './target/*' -not -path './node_modules/*' -print -quit)
+          fi
           if [ -n "$manifest" ]; then
             echo "present=true" >> "$GITHUB_OUTPUT"
             echo "dir=$(dirname "$manifest")" >> "$GITHUB_OUTPUT"
@@ -31,13 +41,26 @@ jobs:
 
       - name: Install stable Rust toolchain
         if: steps.cargo.outputs.present == 'true'
-        uses: dtolnay/rust-toolchain@stable
+        uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
         with:
           components: rustfmt, clippy
 
+      - name: Install Tauri system dependencies
+        if: steps.cargo.outputs.present == 'true'
+        shell: bash
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev librsvg2-dev patchelf
+          # Tauri v2 renamed the AppIndicator package on recent Ubuntu releases.
+          if apt-cache show libayatana-appindicator3-dev >/dev/null 2>&1; then
+            sudo apt-get install -y libayatana-appindicator3-dev
+          else
+            sudo apt-get install -y libappindicator3-dev
+          fi
+
       - name: Cache Cargo artifacts
         if: steps.cargo.outputs.present == 'true'
-        uses: Swatinem/rust-cache@v2
+        uses: Swatinem/rust-cache@e9d7b9f1e587218970671bac74e5511ed9506e6a # v2
 
       - name: Format check
         if: steps.cargo.outputs.present == 'true'
@@ -63,13 +86,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Locate Node manifest
         id: node
         shell: bash
         run: |
-          manifest=$(find . -name package.json -not -path './node_modules/*' -not -path './target/*' -print -quit)
+          if [ -f package.json ]; then
+            manifest=./package.json
+          else
+            manifest=$(find . -name package.json -not -path './node_modules/*' -not -path './target/*' -print -quit)
+          fi
           if [ -n "$manifest" ]; then
             echo "present=true" >> "$GITHUB_OUTPUT"
             echo "dir=$(dirname "$manifest")" >> "$GITHUB_OUTPUT"
@@ -79,7 +106,7 @@ jobs:
 
       - name: Setup Node.js
         if: steps.node.outputs.present == 'true'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
 
@@ -95,7 +122,7 @@ jobs:
         working-directory: ${{ steps.node.outputs.dir }}
         shell: bash
         run: |
-          node -e 'const s=require("./package.json").scripts||{}; console.log("check="+String(!!s.check).toLowerCase()); console.log("build="+String(!!s.build).toLowerCase())' >> "$GITHUB_OUTPUT"
+          node -e 'const s=require("./package.json").scripts||{}; const m={check:"check",build:"build",i18n:"check:i18n",tokens:"check:tokens",e2e:"e2e"}; for (const [k,v] of Object.entries(m)) console.log(k+"="+String(!!s[v]).toLowerCase())' >> "$GITHUB_OUTPUT"
 
       - name: Type check
         if: steps.scripts.outputs.check == 'true'
@@ -106,6 +133,26 @@ jobs:
         if: steps.scripts.outputs.build == 'true'
         working-directory: ${{ steps.node.outputs.dir }}
         run: npm run build
+
+      - name: Locale key parity
+        if: steps.scripts.outputs.i18n == 'true'
+        working-directory: ${{ steps.node.outputs.dir }}
+        run: npm run check:i18n
+
+      - name: Design token audit
+        if: steps.scripts.outputs.tokens == 'true'
+        working-directory: ${{ steps.node.outputs.dir }}
+        run: npm run check:tokens
+
+      - name: Install Playwright Chromium
+        if: steps.scripts.outputs.e2e == 'true'
+        working-directory: ${{ steps.node.outputs.dir }}
+        run: npx playwright install --with-deps chromium
+
+      - name: Browser tests
+        if: steps.scripts.outputs.e2e == 'true'
+        working-directory: ${{ steps.node.outputs.dir }}
+        run: npm run e2e
 
       - name: Skip notice
         if: steps.node.outputs.present == 'false'

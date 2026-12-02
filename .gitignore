@@ -41,3 +41,28 @@ target_wrapper.*
 
 # QtCreator CMake
 CMakeLists.txt.user*
+temp/
+
+# Rust and Tauri build outputs (req-0001 · RF-001)
+target/
+src-tauri/gen/schemas/
+
+# Frontend build outputs (req-0001 · RF-009)
+node_modules/
+dist/
+.svelte-kit/
+
+# Browser test outputs (req-0001 · RF-009)
+test-results/
+playwright-report/
+
+# Secrets, credentials and local tooling
+.env
+.env.*
+*.pem
+*.key
+*.p12
+credentials*
+*.token
+.playwright-mcp/
+.vscode/

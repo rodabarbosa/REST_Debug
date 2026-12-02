@@ -1,0 +1,33 @@
+# req-0001 · RF-001..RF-009 — Desktop shell crate: exposes the domain core as Tauri commands.
+
+[package]
+name = "rest-debug-shell"
+description = "Tauri desktop shell of the REST Debug application."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lib]
+name = "rest_debug_shell"
+crate-type = ["lib"]
+
+[[bin]]
+name = "rest-debug"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build.workspace = true
+
+[dependencies]
+rest-debug-core = { path = "../crates/rest-debug-core" }
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tauri.workspace = true
+
+[dev-dependencies]
+# The `test` feature exposes `tauri::test`, used by the acceptance tests of the
+# shell (`cargo test -p rest-debug-shell`).
+tauri = { workspace = true, features = ["test"] }
