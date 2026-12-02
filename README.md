@@ -37,6 +37,8 @@ Capabilities above describe the target product. Each one is tracked as an issue 
 
 The complete registry of layers, version pins and integrations is [`docs/architecture-tech-stack.md`](docs/architecture-tech-stack.md).
 
+- C++ and Qt are retired: this project uses Rust, Tauri and Svelte only. The legacy Qt prototype is not part of the repository and must not be restored.
+
 ## Architecture
 
 The codebase follows **vertical slices** combined with **clean code**, **DRY** and **KISS**. Each feature owns its model, transport binding, Tauri command and UI components; dependencies point one way: Svelte UI → Tauri commands → Rust core. The core never depends on the UI. Shared primitives (transports, schema parsers, i18n catalogs, theme tokens) live in common modules so slices stay small without becoming coupled.

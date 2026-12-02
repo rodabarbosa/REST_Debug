@@ -16,6 +16,7 @@ All project documentation, code, comments, commit messages and issue description
 - **Internationalization.** UI strings belong in the i18n catalogs. Run `npm run check:i18n` to verify key parity across the four catalogs.
 - **Theming.** Use semantic tokens for light, dark and system appearance. No hard-coded colour literal outside `src/lib/theme/tokens.css`; run `npm run check:tokens` to enforce this over `src/**` and `index.html`.
 - **Traceability.** A symbol that implements a requirement references its source (`req-0001 · RF/RN/CA-#`). Acceptance tests carry `CA-#`. Evidence is recorded as `<command> → <output>` or `<file>:<line>`.
+- Do not introduce C++ or Qt code, build files or documentation. The retired Qt prototype (`RESTFUL_Debug.pro`, `main.cpp`, `mainwindow.cpp`, `mainwindow.h`, `mainwindow.ui`) must never be restored; use the Rust core, Tauri shell and Svelte UI only.
 
 The architectural decisions are recorded in `docs/decisions/`, from ADR-0001 to ADR-0006. A deviation from an accepted decision requires an approved ADR before implementation.
 
