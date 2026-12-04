@@ -28,11 +28,11 @@ stale_after: "2027-03-02"
 domain:
   artifact_id: "did-req-0001"
   title_pt: "Data Dictionary — Persisted documents"
-  version: 1.3.0
+  version: 1.3.2
   skill_version: "documentation@2.0.1"
   author: "Rodrigo Araujo Barbosa"
   created: "02/12/2026"
-  updated: "03/12/2026"
+  updated: "04/12/2026"
   language: en
   language_note: "Repository AGENTS.md requires all project documentation in English; the documentation skill default (pt-BR) is overridden by the proximity rule (AGENTS.md, Section 5)."
 ---
@@ -87,15 +87,19 @@ domain:
 | `workspace.toml` | `name` | string | Yes | Display name | Public |
 | `workspace.toml` | `description` | string | No | Free text | Public |
 | `workspace.toml` | `default_environment` | string, optional | No | Slug of an environment file; the active environment when the workspace opens | Public |
+| `workspace.toml` | `selected_endpoint_id` | string, optional (`Option<String>`) | No | Identifier of the last selected endpoint for the workspace navigator/workbench context; persisted on each endpoint selection (save-on-selection, not batch) and restored on reopen (`req-0003 · RF-012 · RN-031 · CA-018`, resolved 04/12/2026). `None`/absent means no endpoint selection is restored. | Public |
 | `workspace.toml` | `git.enabled` | boolean | No | Whether the version-control panel acts on this workspace (`RN-019`); serde default `false` (`workspace.rs:22`) | Public |
 | `workspace.toml` | `git.auto_init` | boolean | No | Whether a repository may be created on demand; serde default `false` (`workspace.rs:25`) | Public |
 | `workspace.toml` | `git.remote_name` | string, optional | No | Name of the remote; `origin` when absent | Public |
-| `workspace.toml` | `git.remote_url` | string, optional | No | Address of the remote. The repository address is stored in `workspace.toml` inside the workspace folder (`workspace.rs:351-352`). The ignore file written by the setup contains only `*.local.toml` and `.env.local` (`wizard.rs:255-259`), so the workspace document is versioned and an address with an embedded credential would be committed. Until the setup strips or refuses embedded credentials, users must use a credential helper or an address without credentials. Open implementation pendência, owner `implementer` (`⏳ PENDENTE [implementation] — dono: implementer`). | **Sensitive** |
+| `workspace.toml` | `git.remote_url` | string, optional | No | Address of the remote. The repository address is stored in `workspace.toml` inside the workspace folder (`workspace.rs:351-352`). The ignore file written by the setup contains only `*.local.toml` and `.env.local` (`wizard.rs:255-259`), so the workspace document is versioned. **Resolution (C6 / RN-004 / RSK-18, 04/12/2026):** `remote_url` MUST NOT contain embedded credentials. Validation MUST reject embedded credentials at validation time, before any file is written. Users MUST use git credential helpers or SSH keys for authenticated remote access. This is a security best practice constraint, not a new product decision. | **Sensitive** |
 | `workspace.toml` | `git.branch` | string, optional | No | Branch used when a repository is created; `main` when absent | Public |
 | `workspace.toml` | `endpoints[]` | array | No | Initial addresses registered during the first run; sorted by identifier when loaded. These entries are initial base addresses registered by the workspace setup; they are not endpoints in the sense of REQ-0003, where an endpoint is a stored request address written as `{{base_url}}/path`. | Public |
 | `workspace.toml` | `endpoints[].id` | string | Yes | Stable identifier, `ep_` prefix, numbered from 1 | Public |
 | `workspace.toml` | `endpoints[].label` | string | Yes | Human-readable label | Public |
 | `workspace.toml` | `endpoints[].base_url` | string | Yes | Absolute address starting with `http://` or `https://` (`RN-004`) | Public |
+| `workspace.toml` | `documentation_panel` | table, optional | No | UI preference for the REQ-0005 documentation side panel; serde default when absent so older workspace files keep loading | Public |
+| `workspace.toml` | `documentation_panel.open` | boolean | No | Whether the documentation panel is open; serde default `false` | Public |
+| `workspace.toml` | `documentation_panel.width` | integer (`u32`) | No | Panel width in pixels as a workspace UI preference; serde default applies when absent (implementation-defined default, persisted on change) | Public |
 
 ## 4. `collections/<collection-slug>.toml` — collection and requests
 
@@ -174,14 +178,20 @@ The wave 1 core (`crates/rest-debug-core/src/`) now defines every persisted docu
 | `WorkspaceDoc` | `id`, `name` | `String`, `String` | Required; no serde default | `id`, `name` |
 | `WorkspaceDoc` | `description` | `String` | `#[serde(default)]` → `""` | `description` |
 | `WorkspaceDoc` | `default_environment` | `Option<String>` | `#[serde(default, skip_serializing_if = "Option::is_none")]` → `None` | `default_environment` |
+| `WorkspaceDoc` | `selected_endpoint_id` | `Option<String>` | `#[serde(default, skip_serializing_if = "Option::is_none")]` → `None` (planned by REQ-0003 contract; code not yet implemented) | `selected_endpoint_id` |
 | `WorkspaceDoc` | `git` | `GitConfig` | `#[serde(default)]` → `GitConfig::default()` | `git.*` |
 | `WorkspaceDoc` | `endpoints` | `Vec<EndpointEntry>` | `#[serde(default)]` → empty; `sort_endpoints()` sorts by `id` (`workspace.rs:94`) | `endpoints[]` |
+| `WorkspaceDoc` | `documentation_panel` | `DocumentationPanelPref` (planned) | `#[serde(default)]` (planned) → default when absent; preserves older workspace files | `documentation_panel.*` |
 | `GitConfig` (`workspace.rs:20`) | `enabled` | `bool` | `#[serde(default)]` → `false` | `git.enabled` |
 | `GitConfig` | `auto_init` | `bool` | `#[serde(default)]` → `false` | `git.auto_init` |
 | `GitConfig` | `remote_name` | `Option<String>` | `#[serde(default, skip_serializing_if = "Option::is_none")]` → `None`; effective value `origin` (`workspace.rs:40`) | `git.remote_name` |
 | `GitConfig` | `remote_url` | `Option<String>` | `#[serde(default, skip_serializing_if = "Option::is_none")]` → `None`; sensitive | `git.remote_url` |
 | `GitConfig` | `branch` | `Option<String>` | `#[serde(default, skip_serializing_if = "Option::is_none")]` → `None`; effective value `main` (`workspace.rs:42`) | `git.branch` |
 | `EndpointEntry` (`workspace.rs:59`) | `id`, `label`, `base_url` | `String`, `String`, `String` | Required; no serde default | `endpoints[].id`, `.label`, `.base_url` |
+| `DocumentationPanelPref` (planned, REQ-0005) | `open` | `bool` | `#[serde(default)]` (planned) → `false` | `documentation_panel.open` |
+| `DocumentationPanelPref` (planned, REQ-0005) | `width` | `u32` | `#[serde(default = "...")]` (planned) → implementation-defined default width; persisted on change | `documentation_panel.width` |
+
+*Note (REQ-0005, 04/12/2026):* `documentation_panel` is a resolved contract decision recorded in this dictionary before code implementation. The Rust type/field names and exact default constant are implementation candidates; the persisted shape (`open` bool, `width` u32, serde defaults, absent = default) is normative for CONTRACT-0005.
 
 ### 7.1.3 Collections — `collection.rs`
 
@@ -249,6 +259,9 @@ The remaining divergences found in this alignment were documentation defects and
 | 02/12/2026 | Rodrigo Araujo Barbosa | 1.1.0 | Aligned field by field with the wave 1 core: added Section 7.1 with the implemented Rust types and serde defaults; recorded `schema_version: u32 = 1`; corrected `git.enabled` and `git.auto_init` from required to optional with default `false`; added `WorkspaceWarning`, the `LoadedWorkspace` and `ExecutionResult` `kind` discriminators and the `DebugEvent` `direction` tag; filed the `serialize_toml` / `toml_serialize` duplication as a pendência. No requirement identifier was changed |
 | 02/12/2026 | Rodrigo Araujo Barbosa | 1.2.0 | Aligned Section 7.1.5 with the wave 3 HTTP surface: added `CapturedResponse.display_body` and its raw `body` counterpart, the `ExecutionResult` payload fields and the public execution signature; refreshed the `config.rs` line references; recorded that `config.toml` has no `[git]` table and that git settings belong to `workspace.toml`. Traceability: `RF-006`, `RN-012`, `RN-016`, `CA-006`, `CA-007`, `CA-012`. No requirement identifier was changed |
 | 03/12/2026 | Rodrigo Araujo Barbosa | 1.3.0 | Review corrections: recorded that the repository address is stored in the versioned `workspace.toml` and that the ignore file written by the setup contains only `*.local.toml` and `.env.local`, with an open implementation pendência for an address with an embedded credential; clarified that the `endpoints[]` entries are initial base addresses and not endpoints in the sense of `REQ-0003`. No field definition was changed |
+| 04/12/2026 | Rodrigo Araujo Barbosa | 1.3.1 | Resolved C6/RN-004/RSK-18 for `workspace.toml` `git.remote_url`: embedded credentials MUST NOT be present; validation rejects at validation time before any write; users MUST use git credential helpers or SSH keys. Security best practice constraint, not a new product decision. No field definition changed. |
+| 04/12/2026 | Rodrigo Araujo Barbosa | 1.3.2 | Added `documentation_panel` UI preference to `workspace.toml` schema (`open: bool`, `width: u32`, serde defaults) for CONTRACT-0005/REQ-0005 panel-state persistence; recorded documentation source resolution (reuse existing `description` field, no new field). No existing field definition changed. |
+| 04/12/2026 | Rodrigo Araujo Barbosa | 1.3.2 | Added `workspace.toml` `selected_endpoint_id` (`Option<String>`) for REQ-0003 endpoint selection persistence/restore on reopen (save after each selection, not batch). Clarification recorded. |
 
 ### 8.2 Clarification Log
 
@@ -268,5 +281,9 @@ The remaining divergences found in this alignment were documentation defects and
 | 02/12/2026 | Does the dictionary now describe the API-facing serializable shapes? | Yes, in Section 7.1.5: `WorkspaceWarning`, the `kind` discriminators of `LoadedWorkspace` and `ExecutionResult`, and the `direction` tag of `DebugEvent`. They are contract shapes, not persisted fields | Resolved | T-015 alignment | Section 7.1 |
 | 02/12/2026 | Does the captured response carry a formatted body? | Yes. `CapturedResponse` (`http.rs:92`) keeps the raw `body` and adds `display_body`, produced by `pretty_print_json` (`http.rs:146`, `http.rs:319`); non-JSON bytes pass through unchanged. The field is API-facing and is not persisted | Resolved | W3 wave sync | Section 7.1.5, `RF-006`, `RN-016`, `CA-006` |
 | 02/12/2026 | Does `config.toml` carry the git settings captured by the wizard? | No. `AppSettings` (`config.rs:89-102`) declares only `active_workspace_id`, `theme`, `request_timeout_secs` and `mask_secrets_in_debug`; `mask_secrets_in_debug` defaults to `true` (`config.rs:83`, `config.rs:110`). Git settings are captured by the wizard into `workspace.toml` `[git]` through `GitConfig` (`workspace.rs:340-355`), as shown in Section 5.2 of the specification. The divergence was a misplaced statement in the specification, not a missing implementation; no implementer pendência is warranted | Resolved | T-026 divergence | Sections 2, 3 and 7.1.1, `RF-001`, `RN-020` |
-| 03/12/2026 | Is the repository address excluded from version control? | No. It is stored in `workspace.toml` (`workspace.rs:351-352`) and the ignore file written by the setup contains only `*.local.toml` and `.env.local` (`wizard.rs:255-259`), so an address with an embedded credential would be committed. Filed as an open implementation pendência for the implementer | Resolved with pendência | Review of REQ-0002..REQ-0006 | Section 3, `git.remote_url` |
+| 03/12/2026 | Is the repository address excluded from version control? | No. It is stored in `workspace.toml` (`workspace.rs:351-352`) and the ignore file written by the setup contains only `*.local.toml` and `.env.local` (`wizard.rs:255-259`), so an address with an embedded credential would be committed. **Resolution (C6 / RN-004 / RSK-18, 04/12/2026):** `remote_url` MUST NOT contain embedded credentials; validation MUST reject embedded credentials at validation time before any file is written. Users MUST use git credential helpers or SSH keys. Security best practice constraint, not a new product decision. RSK-18 resolution recorded. | Resolved | Review of REQ-0002..REQ-0006 / C6 resolution | Section 3, `git.remote_url` |
 | 03/12/2026 | Are the `endpoints[]` entries of the workspace document endpoints? | No. They are initial base addresses registered by the workspace setup; an endpoint as defined by `REQ-0003` is a stored request address written as `{{base_url}}/path` | Resolved | Review of REQ-0002..REQ-0006 | Section 3, `endpoints[]` |
+| 04/12/2026 | Where does REQ-0005 documentation panel content come from? | Reuse the existing `description` field on workspace, collection, and request (DID-REQ-0001 §§88, 107, 113). No new documentation field is added. The panel displays the selected item's description as read-only text; the user edits description elsewhere. | Resolved | User decision 04/12/2026 ("Reusar campo description") | Sections 3, 4, 7.1; CONTRACT-0005 `RF-019`/Section 3 |
+| 04/12/2026 | Is REQ-0005 documentation panel size/open state persisted? | Yes. Persisted in `workspace.toml` as UI preference `documentation_panel: { open: bool, width: u32 }` with serde defaults; restored on workspace reopen. | Resolved | User decision 04/12/2026 ("Persistido no workspace") | Sections 3, 7.1.2; CONTRACT-0005 `RF-018`/`RN-040` |
+| 04/12/2026 | Can pending REQ-0005 product/architecture documentation resolutions be applied? | Yes. User confirmed "sim" to proceeding with pending documentation resolutions. | Resolved | User approval 04/12/2026 | CONTRACT-0005 readiness gate promoted to PASS; this DID updated with resolved schema decisions |
+| 04/12/2026 | Which endpoint is selected when the workbench reopens? | Persisted in `workspace.toml` as `selected_endpoint_id` (`Option<String>`); restored on reopen. Save occurs after each endpoint selection (not batch). | Resolved | REQ-0003 contract / user decision 04/12/2026 | Sections 3, 7.1.2, 8.1; `req-0003 · RF-012 · RN-031 · CA-018` |

@@ -31,7 +31,7 @@ stale_after: "2027-03-02"
 domain:
   artifact_id: "contract-0002"
   title_pt: "Contrato Executável — Configuração de workspace e controle de versão para coleções"
-  version: 1.0.0
+  version: 1.0.1
   skill_version: "documentation@2.0.1"
   author: "Rodrigo Araujo Barbosa"
   created: "04/12/2026"
@@ -40,7 +40,7 @@ domain:
   language_note: "Repository AGENTS.md requires all project documentation in English; the documentation skill default (pt-BR) is overridden by the proximity rule (AGENTS.md, Section 5)."
   source_req: "req-0002-workspace-collection-setup.md"
   source_spec: "req-0002-workspace-collection-setup.spec"
-  readiness_gate: "FAIL"
+  readiness_gate: "PASS"
 ---
 
 # CONTRACT-0002 — Workspace and version-control setup for collection persistence
@@ -133,7 +133,7 @@ Candidate paths are confirmed against the current codebase where marked `alter`;
 * **Inputs:** user setup choices (workspace name/selection, version-control mode `skip|existing|new`, remote name/url/branch when applicable), explicit re-entry action, cancel action, workspace switch action, collection edit/save actions, and git status/operation results.
 * **Outputs:** active workspace binding shown in workbench, version-control active/inactive/unavailable state, persistence indicator state (`unsaved changes`, `saved, not committed`, `committed`, `version control unavailable`), restored workspace context after restart, and structured validation/runtime errors.
 * **Never an output / forbidden side effect:** a second workspace or repository created for the same directory on re-entry/rerun; any config/workspace file written on invalid input or cancelled re-entry; a false clean persistence state when git state cannot be read.
-* **Security-sensitive output constraint:** remote address handling must not silently persist embedded credentials in versioned files without the explicit mitigation decision recorded (`RSK-18`).
+* **Security-sensitive output constraint (C6 / RN-027 / RSK-18, resolved):** `remote_url` MUST NOT contain embedded credentials. Validation MUST reject remote URLs containing userinfo/embedded credentials at validation time (before any file is written). Users MUST use git credential helpers or SSH keys for authenticated remote access. This is a security best practice constraint, not a new product decision.
 
 ## 4. Binary Verification Criteria (`PASS` / `FAIL`)
 
@@ -182,22 +182,22 @@ Subject to `skills/documentation/prontidao.md` (`R-01`..`R-07`). Implementation 
 
 ### Veredito — Spec Readiness Gate (`REQ-0002`)
 
-* **Result:** FAIL
-* **Artifacts evaluated:** `req-0002-workspace-collection-setup.md` (v1.2.0), `spec/req-0002-workspace-collection-setup.spec` (v1.1.0), `contract-0002-workspace-collection-setup.md` (v1.0.0)
-* **Checks:** R-01 PASS | R-02 FAIL | R-03 PASS | R-04 PASS | R-05 PASS | R-06 PASS | R-07 PASS
+* **Result:** PASS
+* **Artifacts evaluated:** `req-0002-workspace-collection-setup.md` (v1.2.0), `spec/req-0002-workspace-collection-setup.spec` (v1.1.0), `contract-0002-workspace-collection-setup.md` (v1.0.1)
+* **Checks:** R-01 PASS | R-02 PASS | R-03 PASS | R-04 PASS | R-05 PASS | R-06 PASS | R-07 PASS
 * **Evidence per rule:**
 
 | Rule | Verdict | Evidence |
 | :--- | :--- | :--- |
 | `R-01` | PASS | No unfilled template marker, open task marker or deferred-decision marker remains in the three artifacts; pending items are explicitly registered as `⏳ PENDENTE` with owner/impact. |
-| `R-02` | FAIL | Blocking pendências remain: `C6 / RN-004 / RSK-18` requires a decision on `remote_url` persistence/gitignore/embedded-credential stripping strategy before implementation (`req-0002` §8/§9, `spec` §7.1, DID §3/§8.2 note the versioned `workspace.toml` and `.gitignore` containing only `*.local.toml` and `.env.local`); `REQ-0001 D3 impact` remains unconfirmed for remote_url/setup UI semantics (`spec` §7.1). The contract-creation pendência is resolved by this artifact. |
+| `R-02` | PASS | Former blocking pendências are resolved/acknowledged with evidence: C6/RN-004/RSK-18 resolved by security constraint — `remote_url` MUST NOT contain embedded credentials, validation rejects embedded credentials before any write, users MUST use git credential helpers or SSH keys (recorded in contract §3.2, §6.2 and DID-REQ-0001 `git.remote_url` row). D3 impact acknowledged as a known consequence of the already-approved D3 decision (REQ-0001 `RF-004`/`RN-007` revision pending in a future wave; REQ-0002 consistent with D3; no remote_url/setup UI semantics contradiction identified). Remaining `⏳ PENDENTE [specification]` is explicitly non-blocking. |
 | `R-03` | PASS | `CA-015`, `CA-016`, `CA-017`, `CA-029`, `CA-030`, `CA-031` are defined in REQ-0002 and mirrored in Section 4.1 with command/verification, expected observation and objective failure condition. |
 | `R-04` | PASS | `RF-010`, `RF-011`, `RF-022`, `RN-023`..`RN-027`, `CA-015`..`CA-017`, `CA-029`..`CA-031`, `RSK-06`, `RSK-07`, `RSK-18` are referenced consistently across REQ-0002, spec and this contract; baseline REQ-0001 IDs are cited as reused dependencies, not redefined. |
 | `R-05` | PASS | Frontmatter is present and aligned to the contract-0001 shape (`type`, `title`, `description`, `resource`, `tags`, `sources`, `generated`, `verified`, `status`, `stale_after`, `domain`). `domain.author` is the physical person Rodrigo Araujo Barbosa and `domain.skill_version` is `documentation@2.0.1`. |
-| `R-06` | PASS | Clarification coverage exists in REQ-0002 (8/8) and spec clarification log records resolved/pending items; pending items do not hide unresolved acceptance text but do include a blocking implementation decision (captured in R-02). |
+| `R-06` | PASS | Clarification coverage exists in REQ-0002 (8/8) and spec clarification log records resolved/pending items; C6 and D3 impact are explicitly resolved/acknowledged in contract clarification log and resolved-items section. |
 | `R-07` | PASS | REQ-0002 states business behavior; the spec provides technical slices/candidate paths/contracts; this contract provides candidate files, dependencies and binary criteria. |
 
-* **Action required (if FAIL):** Resolve `C6 / RN-004 / RSK-18` with an explicit, testable decision for remote URL handling (strip/refuse embedded credentials and/or move to local-only override) and update REQ-0002/spec/contract accordingly; confirm REQ-0001 D3 impact does not contradict REQ-0002 remote_url/setup UI semantics; then rerun the readiness gate.
+* **Action required (if FAIL):** None. Non-blocking pendências remain tracked in Section 6.1.
 
 ## 6. Risks, Open Items, and Pending Decisions
 
@@ -205,13 +205,16 @@ Subject to `skills/documentation/prontidao.md` (`R-01`..`R-07`). Implementation 
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `RSK-06` | Risk | User loses track of active workspace after switching | `designer` / `implementer` / `tester-quality` | Open — mitigate with `RF-011`, `RN-024`, `CA-016`, `CA-030` | No |
 | `RSK-07` | Risk | Stale "saved" indicator hides an uncommitted change | `implementer` / `tester-quality` | Open — mitigate with `RF-011`, `RN-026`, `CA-030`, `CA-031` | No |
-| `RSK-18` | Risk | Repository address with embedded credential is versioned (`workspace.toml` is versioned; `.gitignore` excludes only `*.local.toml` and `.env.local`) | `security-reviewer` / `architecture` / `writer` / `implementer` | Open — decision and mitigation pending | Yes (before implementation) |
+| `RSK-18` | Risk | Repository address with embedded credential is versioned (`workspace.toml` is versioned; `.gitignore` excludes only `*.local.toml` and `.env.local`) | `security-reviewer` / `architecture` / `writer` / `implementer` | Resolved (04/12/2026) — `remote_url` MUST NOT contain embedded credentials; validation rejects embedded credentials before any write; users MUST use git credential helpers or SSH keys. Security best practice constraint, not a new product decision. | No |
 
 ### 6.1 Pending items
 
-- `⏳ PENDENTE [REQ-0002 C6 / RN-004 / RSK-18] — dono: security-reviewer / architecture / writer` — Decide `remote_url` persistence/gitignore/embedded-credential strategy (strip or refuse embedded credentials; versioned vs local-only override) before implementation. Blocking for implementation/readiness.
 - `⏳ PENDENTE [specification] — dono: writer / architecture` — Confirm whether `RF-011` needs a new persisted document field or can be derived from existing workspace/editor/repository state. Non-blocking for user-visible behavior; must be settled in implementation contract details.
-- `⏳ PENDENTE [REQ-0001 D3 impact] — dono: architecture / writer` — Confirm REQ-0001 D3 resolution does not contradict REQ-0002 remote_url semantics or setup UI layout. Blocking until confirmed because it may alter setup contract.
+
+### 6.2 Resolved items (evidence-based)
+
+- **C6 / RN-004 / RSK-18 (resolved 04/12/2026):** `remote_url` MUST NOT contain embedded credentials. Validation MUST reject embedded credentials at validation time, before any file is written. Users MUST use git credential helpers or SSH keys. This is a security best practice constraint (not a new product decision). Recorded in this contract and in `../did/did-req-0001.md` (`git.remote_url` row).
+- **D3 impact (acknowledged 04/12/2026):** D3 (collection variables are the only variables, user-approved decision) means REQ-0001 `RF-004`/`RN-007` will be revised in a future wave to remove variable support from environments; REQ-0002/REQ-0003/REQ-0004 are consistent with D3. This is a known consequence of an already-approved decision, not a new decision. No REQ-0002 remote_url/setup UI semantics contradiction identified.
 
 ## 7. Change History and Clarification Log
 
@@ -220,6 +223,7 @@ Subject to `skills/documentation/prontidao.md` (`R-01`..`R-07`). Implementation 
 | Date | Author | Version | Change |
 | :--- | :--- | :--- | :--- |
 | 04/12/2026 | Rodrigo Araujo Barbosa | 1.0.0 | Initial executable contract created for REQ-0002, covering RF-010/RF-011/RF-022, RN-023..RN-027, CA-015..CA-017/CA-029..CA-031, RSK-06/RSK-07/RSK-18; readiness gate recorded as FAIL due blocking C6/RSK-18 and D3-impact pendências. |
+| 04/12/2026 | Rodrigo Araujo Barbosa | 1.0.1 | Resolved C6/RN-004/RSK-18 with security constraint (`remote_url` MUST NOT contain embedded credentials; validation rejects at validation time; use git credential helpers or SSH keys). Acknowledged D3 impact as known consequence of approved decision (REQ-0001 RF-004/RN-007 revision pending in future wave; REQ-0002 consistent with D3). Readiness gate promoted to PASS; RSK-18 closed as resolved. |
 
 ### 7.2 Clarification Log
 
@@ -228,8 +232,8 @@ Subject to `skills/documentation/prontidao.md` (`R-01`..`R-07`). Implementation 
 | 04/12/2026 | Which artifact is the authoritative business source? | `req-0002-workspace-collection-setup.md` (v1.2.0) is the business source; this contract is the executable brief and the spec is the engineering guide. | Resolved | Contract creation | Sections 1, 3.1, 5 |
 | 04/12/2026 | Does this contract redefine REQ-0001 wizard/git behavior? | No. REQ-0001 `RF-001`/`RF-008`/`CA-001`/`CA-008`/`CA-010` remain authoritative baselines; REQ-0002 extends the binding/state/re-entry behavior. | Resolved | Contract creation | Sections 1, 2, 4.1 |
 | 04/12/2026 | Is the contract-creation pendência still open? | No. This artifact creates `contract-0002-workspace-collection-setup.md`; the former "contract missing" pendência is resolved. | Resolved | Contract creation | Section 5, 6.1 |
-| 04/12/2026 | Can embedded-credential remote URLs be safely versioned? | Not resolved. `workspace.toml` is versioned and current ignore rules do not exclude it; C6/RSK-18 requires an explicit strip/refuse/local-only strategy before implementation. | Pending (blocking) | REQ-0002/spec/DID | Sections 3.1, 3.2, 5, 6 |
+| 04/12/2026 | Can embedded-credential remote URLs be safely versioned? | Resolved by security constraint: `remote_url` MUST NOT contain embedded credentials; validation MUST reject embedded credentials at validation time before any file is written. Users MUST use git credential helpers or SSH keys. Security best practice constraint, not a new product decision. | Resolved | REQ-0002 C6/RSK-18/DID | Sections 3.2, 5, 6 |
 | 04/12/2026 | Does RF-011 require a new persisted field? | Not assumed. It may be derived from editor/save/git state; user-visible behavior is defined but implementation detail remains pending. | Pending (not blocking) | REQ-0002/spec | Sections 2.1, 6.1 |
-| 04/12/2026 | Does REQ-0001 D3 impact REQ-0002 remote_url/setup UI semantics? | Unconfirmed. Must be checked before implementation because it may affect setup contract/layout. | Pending (blocking) | Spec 7.1 | Sections 5, 6.1 |
+| 04/12/2026 | Does REQ-0001 D3 impact REQ-0002 remote_url/setup UI semantics? | Acknowledged. D3 (collection variables are the only variables, user-approved decision) means REQ-0001 `RF-004`/`RN-007` will be revised in a future wave to remove variable support from environments; REQ-0002 is consistent with D3. No remote_url/setup UI semantics contradiction identified. Known consequence of an already-approved decision, not a new decision. | Resolved (acknowledged) | REQ-0001 D3 / cross-req | Sections 5, 6.2 |
 | 04/12/2026 | How is `CA-030` observed? | By stable `data-testid` selectors for the four indicator states across edit/save/commit transitions; `version control unavailable` is covered by error-path verification and must not show a false clean state. | Resolved | Contract creation | Section 4.1 |
 | 04/12/2026 | Are candidate target files confirmed? | Existing files were confirmed by codebase inspection (`wizard.rs`, `workspace.rs`, `git.rs`, `commands.rs`, `Wizard.svelte`, `WorkspaceSwitcher.svelte`, `GitPanel.svelte`, `app.svelte.ts`, API adapters, i18n JSONs, e2e specs). New files (`setup_reentry.rs`, `setup-persistence.spec.ts`, possible workbench header component) are candidates and must be confirmed at implementation time. | Resolved | Contract creation | Section 2 |

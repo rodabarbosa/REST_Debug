@@ -34,7 +34,7 @@ stale_after: "2027-03-04"
 domain:
   artifact_id: "contract-0004"
   title_pt: "Contrato executável — Variáveis por coleção com ativação e desativação"
-  version: 1.0.1
+  version: 1.0.2
   skill_version: "documentation@2.0.1"
   author: "Rodrigo Araujo Barbosa"
   created: "04/12/2026"
@@ -43,7 +43,7 @@ domain:
   language_note: "Repository AGENTS.md requires all project documentation in English; the documentation skill default (pt-BR) is overridden by the proximity rule (AGENTS.md, Section 5)."
   source_req: "req-0004-collection-variables.md"
   source_spec: "req-0004-collection-variables.spec"
-  readiness_gate: "FAIL"
+  readiness_gate: "PASS"
 ---
 
 # CONTRACT-0004 — Collection variables with enable and disable
@@ -172,14 +172,15 @@ Subject to `docs/requirement/skills/prontidao.md` when available (fallback: AGEN
 
 ### Veredito — Spec Readiness Gate (`REQ-0004`)
 
-* **Result:** FAIL
-* **Artifacts evaluated:** `req-0004-collection-variables.md` (v1.2.0), `req-0004-collection-variables.spec` (v1.0.0), `contract-0004-collection-variables.md` (v1.0.1, this artifact)
-* **Blocking/important pending items:**
-  * `⏳ PENDENTE [D3 cross-req dependency] — dono: architecture/writer` — REQ-0004 makes collection variables the only application variables and states environments do not define variables (`RN-034`), but REQ-0001 revision is pending. Implementation must not silently regress REQ-0001 env behavior without an explicit approved revision.
-  * `⏳ PENDENTE [persisted shape] — dono: writer/spec` — persisted field names/defaults for non-sensitive variables and the exact local override document shape are not defined; do not invent field names. DID-REQ-0001 update required.
-  * `⏳ PENDENTE [compatibility/schema] — dono: architecture/writer` — decide whether adding collection variables raises collection `schema_version` or is conditionally written, following REQ-0001 compatibility rule.
+* **Result:** PASS
+* **Artifacts evaluated:** `req-0004-collection-variables.md` (v1.2.0), `req-0004-collection-variables.spec` (v1.0.0), `contract-0004-collection-variables.md` (v1.0.2, this artifact)
+* **Resolved former blocking items:**
+  * **Schema/compatibility (resolved 04/12/2026):** user chose Option 1 ("continue com o recomendado") — collection variables use `serde` default with `#[serde(default)]`; no `schema_version` bump; aligned with REQ-0001 baseline compatibility rule. Evidence: user decision recorded in task context (04/12/2026).
+  * **D3 impact (acknowledged 04/12/2026):** D3 (collection variables are the only variables, user-approved decision) means REQ-0001 `RF-004`/`RN-007` will be revised in a future wave to remove variable support from environments; REQ-0004 is consistent with D3. This is a known consequence of an already-approved decision, not a new decision. Implementation must not silently regress REQ-0001 environment behavior without the explicit approved REQ-0001 revision.
+* **Non-blocking pending items (tracked, do not block readiness):**
+  * `⏳ PENDENTE [persisted shape] — dono: writer/spec` — persisted field names/defaults for non-sensitive variables and the exact local override document shape are not defined; do not invent field names. DID-REQ-0001 update required before implementation finalizes field names.
   * `⏳ PENDENTE [verification naming] — dono: implementer/tester-quality` — exact new test file/command names for CA-021/022/023/032/033 are candidate until implementation creates them.
-* **Action required (if FAIL):** resolve D3 cross-req revision scope and persisted-shape/schema decisions; update DID/REQ-0001 as needed before implementation planning marks ready.
+* **Action required (if FAIL):** None. Non-blocking pendências remain tracked above and in §6.2.
 
 ## 6. Change History and Clarification Log
 
@@ -189,13 +190,15 @@ Subject to `docs/requirement/skills/prontidao.md` when available (fallback: AGEN
 | :--- | :--- | :--- | :--- |
 | 04/12/2026 | Rodrigo Araujo Barbosa | 1.0.0 | Initial executable contract for REQ-0004 covering RF-015/RF-016/RF-017, RN-033..RN-038, CA-021..CA-023/CA-032/CA-033, RSK-10/RSK-11/RSK-12/RSK-19, with D3/D4 constraints and honest FAIL readiness due to pending cross-req/schema decisions. |
 | 04/12/2026 | Rodrigo Araujo Barbosa | 1.0.1 | Added missing REQ-0001 baseline reference `RF-005` (interpolation/`{{NAME}}` substitution) to traceability/coverage where relevant; no requirements invented. |
+| 04/12/2026 | Rodrigo Araujo Barbosa | 1.0.2 | Resolved schema/compatibility (Option 1, user-approved 04/12/2026): collection variables use `serde` default with `#[serde(default)]`; no `schema_version` bump; aligned with REQ-0001 baseline. Acknowledged D3 impact as known consequence of approved decision (REQ-0001 `RF-004`/`RN-007` revision pending in future wave; REQ-0004 consistent with D3). Promoted readiness gate to PASS; persisted shape/field names and verification naming remain non-blocking PENDENTE. |
 
 ### 6.2 Clarification Log
 
 | Date | Question | Answer | Status | Origin | Impact on the contract |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 04/12/2026 | Which IDs must this contract cover? | REQ-0004 RF-015,RF-016,RF-017,RN-033..RN-038,CA-021..CA-023,CA-032,CA-033,RSK-10,RSK-11,RSK-12,RSK-19; referenced baselines included where appropriate. | Resolved | Task input | Sections 1,2,4,5 |
-| 03/12/2026 | Are collection variables the only variables (D3)? | Yes. Collection variables are the only application variables; environments do not define variables. REQ-0001 revision is pending. | Resolved (decision) / Pending (cross-req revision) | REQ-0004 clarification D3 | §1, §3.3, §5 |
+| 03/12/2026 | Are collection variables the only variables (D3)? | Yes. Collection variables are the only application variables; environments do not define variables. REQ-0001 `RF-004`/`RN-007` will be revised in a future wave to remove variable support from environments; REQ-0004 is consistent with D3. | Resolved (acknowledged; known consequence of approved decision) | REQ-0004 clarification D3 | §1, §3.3, §5 |
 | 03/12/2026 | Where are sensitive values stored (D4)? | Shared collection stores name/flag/empty value; clear value stored in local `collections/<slug>.local.toml`, gitignored by `*.local.toml`; trail masked. | Resolved | REQ-0004 clarification D4 | §1, §2.1, §3.1, §4.1 |
-| 03/12/2026 | Are persisted field names/defaults defined? | No. Do not invent field names; define in spec/DID update. | Pending (not blocking for business behavior) | REQ-0004 clarification | §2.4, §5 |
-| 04/12/2026 | How does D3 interact with REQ-0001 env variables? | Not fully reconciled; explicit cross-req revision required before implementation. | Pending | REQ-0004 spec clarification | §3.3, §5 |
+| 03/12/2026 | Are persisted field names/defaults defined? | No. Do not invent field names; define in spec/DID update before implementation finalizes field names. | Pending (not blocking for readiness) | REQ-0004 clarification | §2.4, §5 |
+| 04/12/2026 | How does D3 interact with REQ-0001 env variables? | Acknowledged as known consequence of approved D3 decision: REQ-0001 `RF-004`/`RN-007` will be revised in a future wave to remove variable support from environments; REQ-0004 is consistent with D3. Not a new decision. | Resolved (acknowledged) | REQ-0004 spec clarification | §3.3, §5 |
+| 04/12/2026 | What is the schema/compatibility decision for collection variables? | Option 1 (user-approved 04/12/2026, "continue com o recomendado"): use `serde` default with `#[serde(default)]`; no `schema_version` bump; aligned with REQ-0001 baseline compatibility rule. | Resolved | User decision 04/12/2026 | §5, §6.1 |

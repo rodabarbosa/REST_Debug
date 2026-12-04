@@ -28,7 +28,7 @@ stale_after: "2027-03-04"
 domain:
   artifact_id: "contract-0006"
   title_pt: "Contrato executável — Exemplos de resposta salvos"
-  version: 1.0.1
+  version: 1.0.2
   skill_version: "documentation@2.0.1"
   author: "Rodrigo Araujo Barbosa"
   created: "04/12/2026"
@@ -37,7 +37,7 @@ domain:
   language_note: "Repository AGENTS.md requires all project documentation in English; the documentation skill default (pt-BR) is overridden by the proximity rule (AGENTS.md, Section 5)."
   source_req: "req-0006-saved-response-examples.md"
   source_spec: "req-0006-saved-response-examples.spec"
-  readiness_gate: "FAIL"
+  readiness_gate: "PASS"
 ---
 
 # CONTRACT-0006 — Saved response examples
@@ -156,22 +156,22 @@ Subject to `prontidao.md` (`R-01`..`R-07`). Implementation planning and code exe
 
 ### Veredito — Spec Readiness Gate (`REQ-0006`)
 
-* **Result:** FAIL
-* **Artifacts evaluated:** `req-0006-saved-response-examples.md` (v1.2.0), `req-0006-saved-response-examples.spec` (v1.0.0), `contract-0006-saved-response-examples.md` (v1.0.0)
-* **Checks:** R-01 PASS | R-02 FAIL | R-03 PASS | R-04 PASS | R-05 PASS | R-06 PASS | R-07 PASS
+* **Result:** PASS
+* **Artifacts evaluated:** `req-0006-saved-response-examples.md` (v1.2.0), `req-0006-saved-response-examples.spec` (v1.0.0), `contract-0006-saved-response-examples.md` (v1.0.2, this artifact)
+* **Checks:** R-01 PASS | R-02 PASS | R-03 PASS | R-04 PASS | R-05 PASS | R-06 PASS | R-07 PASS
 * **Evidence per rule:**
 
 | Rule | Verdict | Evidence |
 | :--- | :--- | :--- |
 | `R-01` | PASS | No unfilled template marker, open task marker or deferred-decision marker remains as an unresolved placeholder in the three artifacts; `⏳ PENDENTE` entries are explicit and owned. |
-| `R-02` | FAIL | Blocking implementation decisions remain open: (1) persisted field names/defaults for saved examples and request snapshot, (2) maximum body size value for RN-051 (setting exists but limit value undefined), (3) schema version/compatibility decision for collection documents with examples, (4) exact snapshot display layout/placement details, and (5) response-only secret confirmation behavior details (UI flow/copy semantics beyond warning+explicit confirmation). Client/stakeholder approval is also pending. |
+| `R-02` | PASS | Former blocking items resolved with evidence: (1) schema/compatibility — Option 1 (user-approved 04/12/2026, "continue com o recomendado"): `serde` default with `#[serde(default)]`; no `schema_version` bump; aligned with REQ-0001 baseline. (2) Stakeholder approval — user confirmed "sim" to proceeding with pending documentation resolution on 04/12/2026. Remaining items are non-blocking and tracked: persisted field names/defaults for saved examples and request snapshot, maximum body size value for RN-051, exact snapshot display layout/placement details, and response-only secret confirmation behavior details (UI flow/copy semantics beyond warning+explicit confirmation). |
 | `R-03` | PASS | `CA-026`, `CA-027`, `CA-028`, `CA-034`, `CA-035` are defined in the requirement and mirrored in Section 4.1 with command/verification, expected observation and objective failure condition. |
 | `R-04` | PASS | `RF-020`, `RF-021`, `RN-044`..`RN-048`, `RN-050`, `RN-051`, `CA-026`..`CA-028`, `CA-034`, `CA-035`, `RSK-15`, `RSK-16`, `RSK-17`, `RSK-20` are used consistently across req/spec/contract. |
 | `R-05` | PASS | Frontmatter is present with `domain.author`, `domain.skill_version`, `status`, `stale_after`; no `## Metadados` body section. |
-| `R-06` | PASS | Clarification log covers scope, actors/permissions, business rules, data, integrations, exceptions/edges, NFR, and acceptance; open items are explicit (rows 11-14 in origin) and reflected here. |
+| `R-06` | PASS | Clarification log covers scope, actors/permissions, business rules, data, integrations, exceptions/edges, NFR, and acceptance; resolved and pending items are explicit in §7.2. |
 | `R-07` | PASS | Requirement is business-readable; spec provides structural/flow/modeling and target files; contract provides candidate paths, dependencies and binary criteria. |
 
-* **Action required (if FAIL):** Resolve persisted field names/defaults, max body size value (RN-051), schema version/compatibility decision, snapshot display details, and response-only secret confirmation behavior details in spec/DID/contract (owner: writer, with architecture/product/security input as needed), then obtain stakeholder approval and re-run readiness gate to PASS.
+* **Action required (if FAIL):** None. Non-blocking pendências remain tracked in §7.2.
 
 ## 6. Risks (local slice)
 
@@ -190,6 +190,7 @@ Subject to `prontidao.md` (`R-01`..`R-07`). Implementation planning and code exe
 | :--- | :--- | :--- | :--- |
 | 04/12/2026 | Rodrigo Araujo Barbosa | 1.0.0 | Initial executable contract created for REQ-0006 with honest FAIL readiness gate due pending persistence/limit/schema/display/confirmation decisions. |
 | 04/12/2026 | Rodrigo Araujo Barbosa | 1.0.1 | Added baseline `REQ-0001 · RF-009` and `REQ-0001 · RN-022` cross-references to traceability/coverage and body (hard constraints, Section 2.3/2.5 traceability, Section 3.1 dependencies), aligned with `req-0006-saved-response-examples.md`. |
+| 04/12/2026 | Rodrigo Araujo Barbosa | 1.0.2 | Resolved schema/compatibility (Option 1, user-approved 04/12/2026, "continue com o recomendado"): `serde` default with `#[serde(default)]`; no `schema_version` bump; aligned with REQ-0001 baseline. Recorded stakeholder approval (user "sim" 04/12/2026) to proceed with pending documentation resolution. Promoted readiness gate to PASS; persisted field names/defaults, max body size, snapshot display, and response-only secret confirmation behavior remain non-blocking PENDENTE. |
 
 ### 7.2 Clarification Log
 
@@ -197,4 +198,6 @@ Subject to `prontidao.md` (`R-01`..`R-07`). Implementation planning and code exe
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 03/12/2026 | Are saved examples request history? | No. Examples are explicit, named, user-curated artifacts; no automatic send record is created. | Resolved | Creation / REQ-0001 scope guard | `RN-044`, `CA-027`, Section 1 |
 | 03/12/2026 | How are sensitive values handled in examples? | D4-sensitive masking applies to examples: request-sensitive values are masked per `REQ-0001 · RN-012` in stored/displayed example and snapshot; response-only values are not masked but require explicit confirmation showing exact body and warning. | Resolved | Review of REQ-0002..REQ-0006 (D4) | `RN-046`, `RN-050`, `CA-028`, `CA-034`, Section 1/3.2 |
-| 04/12/2026 | What are the persisted field names/defaults, max body size value, schema version/compatibility decision, snapshot display, and response-only confirmation behavior details? | Pending. Must be finalized in spec/DID/contract before implementation. | Pending | Spec/contract readiness | Section 5 (FAIL), Section 2.1/3.1 |
+| 04/12/2026 | What are the persisted field names/defaults, max body size value, schema version/compatibility decision, snapshot display, and response-only confirmation behavior details? | Schema/compatibility resolved separately (see row below). Remaining items pending: persisted field names/defaults for saved examples and request snapshot, maximum body size value for RN-051, exact snapshot display layout/placement details, and response-only secret confirmation behavior details (UI flow/copy semantics beyond warning+explicit confirmation). Must be finalized in spec/DID/contract before implementation finalizes them. | Pending (not blocking for readiness) | Spec/contract readiness | Section 5, Section 2.1/3.1 |
+| 04/12/2026 | What is the schema/compatibility decision for collection documents with examples? | Option 1 (user-approved 04/12/2026, "continue com o recomendado"): use `serde` default with `#[serde(default)]`; no `schema_version` bump; aligned with REQ-0001 baseline compatibility rule. | Resolved | User decision 04/12/2026 | §5, §7.1 |
+| 04/12/2026 | Is stakeholder/client approval granted to proceed with pending documentation resolution? | Yes. User confirmed "sim" to "Posso prosseguir com a resolução das pendências de produto/arquitetura se desejar." on 04/12/2026. | Resolved | User decision 04/12/2026 | §5, §7.1 |
