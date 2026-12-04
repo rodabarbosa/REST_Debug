@@ -690,6 +690,8 @@ Fresh-context re-emission after the implementer closed D-07/D-08/D-12 and N-01/N
 | 02/12/2026 | Designer Lead | 0.1.3 | §15, §16 | Wave 4 Design Gate re-emission in fresh context: W4-01…W4-04 CLOSED, N-05 CLOSED, 0 blocking deviations; 1 non-blocking P3 recorded (`ResponseViewer.svelte:118` duration literal 0.8s outside the motion token scale). | RF-007 · RN-017 · RN-018 · CA-007 | Documentation-only change inside the designer's ownership boundary; no `src/**` touched. |
 | 03/12/2026 | Designer Lead | 0.2.0 | §18, §16 | Two Stitch-derived theme explorations (light "Tactile Studio, refined" and dark "Nocturne Workbench") recorded with their local HTML/PNG artifacts and honest publication status. | User asked for a light and a dark prototype with more creative, human-plausible UX while preserving the existing Stitch design system and information architecture. | Documentation-only; no token, no `src/**` file and no requirement changed. Publication to Stitch remains a separate, explicitly confirmed action. |
 | 03/12/2026 | Designer Lead | 0.2.1 | §18 | Publication closure: two Stitch screens verified by MCP (`node_8727093388165309464` light, `node_10531952619827705763` dark), user confirmation recorded. | Resolve the pending publication checkpoint left by the 0.2.0 exploration entry. | Documentation-only; no token, requirement or production code changed. |
+| 03/12/2026 | Designer Lead | 0.2.2 | §19, §16 | Protótipos de requisitos REQ-0002..REQ-0006 registrados: 23 PNGs (8+4+4+3+4) em `docs/design-system/prototipos/req-0002-0006/`, manifestos por requisito e `manifest.json` consolidado; seção §19 adicionada com instruções de reprodução e tabela de rastreabilidade. | Demanda de slice 3/3: produzir REQ-0005/REQ-0006, consolidar manifestos e documentar reprodução no padrão visual. | Somente documentação/artefatos de design dentro do boundary do designer; nenhum `src/**`, requisito ou DID alterado. Integração nos markdowns de requisito é responsabilidade do `writer`. |
+| 04/12/2026 | Designer Lead | 0.2.3 | §19 | Protótipos REQ-0001 adicionados (3 PNGs: guided-first-run, workbench, setup-summary) em `docs/design-system/prototipos/req-0001/`, com `manifest-req-0001.json` e HTMLs fonte em `temp/stitch-req-wireframes-20261204/req-0001/`. | Cobrir as 3 wireframes do REQ-0001 §7 com artefatos visuais rastreáveis e evidência honesta de geração. | Documentação/artefatos de design apenas; nenhum `src/**` ou `docs/requirement/*.md` alterado. Status `local-only` (Stitch MCP download não utilizado; sem evidência de download Stitch). |
 
 ---
 
@@ -719,3 +721,57 @@ These explorations are visual references only. Binding implementation tokens rem
 ### Publication closure — 03/12/2026
 
 **Resolved 2026-12-03.** The user explicitly confirmed publication with "Publicar os dois HTMLs (Recomendado)". Both HTML files were uploaded to Stitch project `17501169541575151351` via `upload-to-stitch`: `node_8727093388165309464` ("REST Debug — Claro") and `node_10531952619827705763` ("REST Debug — Escuro"). Independent MCP `list_screens` verification returned **3 screens** — the original "Workspace de Requisição" plus the two published themes — confirming the external state rather than relying on script self-report. The earlier "local exploration only" status is superseded by this closure; the local HTML/PNG artifacts remain as the source of record. No token, RF, RN, CA or `src/**` file changed.
+
+
+## 19. Protótipos de requisitos (REQ-0002..0006) — Google Stitch
+
+Protótipos visuais dos requisitos REQ-0002 a REQ-0006, criados para suportar revisão de UX e handoff. O trabalho foi registrado no projeto Google Stitch `17501169541575151351` ("Modern API Studio") com design system `assets/canvas_node_node_8465174660404502126`. Parte das telas teve screen ID gerado no Stitch (slice 1, REQ-0002), porém o download por MCP falhou com 404/401; slices 2 e 3 foram entregues como protótipos locais renderizados com Playwright. **Status honesto:** os PNGs versionados neste repositório são a evidência canônica; quando `status=local-only`, não há artefato Stitch baixado correspondente.
+
+### Instruções de reprodução (colaboradores)
+
+1. **Contexto Stitch MCP**: use o projeto `17501169541575151351` e o design system `assets/canvas_node_node_8465174660404502126`. Não passe cores, fontes ou tema quando o design system existir — o DS já define os tokens.
+2. **Enhance prompt**: antes de gerar, refine o prompt com o skill `enhance-prompt` (ou fluxo equivalente) para manter especificidade de UI/UX, estados e restrições do requisito.
+3. **Geração**: gere uma tela por variação. **Cada variação precisa de sua própria imagem/artefato**; não agrupe variações distintas no mesmo PNG, exceto quando o requisito pedir explicitamente uma tira comparativa (ex.: estados RF-011).
+4. **Download**: tente obter o PNG via MCP (`get_screen`/download). Se falhar com 404/401, registre `stitch_screen_id` quando existir e marque `local-only` com a causa nas notas do manifesto.
+5. **Fallback local (HTML + Playwright)**: crie HTML autossuficiente em `temp/stitch-req-wireframes-20261203/req-XXXX/`, usando tokens de `src/lib/theme/tokens.css` (dark/light conforme o caso). Renderize com Playwright em 1440x900 (ou viewport representativo declarado), salve em `docs/design-system/prototipos/req-0002-0006/req-XXXX-<variacao>.png`.
+6. **Nomenclatura**: `req-XXXX-<variacao>.png`, minúsculas, hífens, sem espaços. Manifesto por requisito: `manifest-req-XXXX.json`. Consolidado: `manifest.json`.
+7. **Manifesto**: cada entrada deve ter `req, variation, ca_ids, rf_rn_ids, png_path, stitch_screen_id, stitch_screen_name, status, notes`. Seja honesto no `status` (`local-only`, `stitch-downloaded`, etc.) e nas notas.
+8. **Integração em requisitos**: a integração dos PNGs nos markdowns de requisito (`docs/requirement/req-*.md`) é responsabilidade do `writer`; o designer entrega PNGs, manifestos e esta seção.
+
+### Tabela de rastreabilidade
+
+| REQ | Variação | PNG | Stitch screen | Status | CAs |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| REQ-0002 | step1-storage-directory | `req-0002-step1-storage-directory.png` | `8e09cb7e4e6641a4a9b3bd3e815da7a6` | local-only | CA-015 |
+| REQ-0002 | step2-git-setup-existing-repo | `req-0002-step2-git-setup-existing-repo.png` | `56faf06d327e4de6b4846cf88df684d3` | local-only | CA-015, CA-016 |
+| REQ-0002 | step2-git-setup-create-new-repo | `req-0002-step2-git-setup-create-new-repo.png` | `c24d603e2e054a1e8fd23bdede929123` | local-only | CA-015, CA-017 |
+| REQ-0002 | step2-git-setup-invalid-remote | `req-0002-step2-git-setup-invalid-remote.png` | — | local-only | CA-017, CA-031 |
+| REQ-0002 | step3-endpoints | `req-0002-step3-endpoints.png` | `69374612d6fb481aa653b3b6fa1b3081` | local-only | CA-015 |
+| REQ-0002 | step4-workspace-details | `req-0002-step4-workspace-details.png` | `8ec0639d5d004a009f4a0ca1482f2656` | local-only | CA-015 |
+| REQ-0002 | step5-review-and-create | `req-0002-step5-review-and-create.png` | `9e36f03cb5044bc4be488062747c7c62` | local-only | CA-015, CA-029 |
+| REQ-0002 | rf011-persistence-indicator-states | `req-0002-rf011-persistence-indicator-states.png` | — | local-only | CA-030, CA-016 |
+| REQ-0003 | navigator-selected-endpoint | `req-0003-navigator-selected-endpoint.png` | — | local-only | CA-018 |
+| REQ-0003 | add-request-endpoint | `req-0003-add-request-endpoint.png` | — | local-only | CA-019 |
+| REQ-0003 | invalid-endpoint | `req-0003-invalid-endpoint.png` | — | local-only | CA-020 |
+| REQ-0003 | empty-navigator | `req-0003-empty-navigator.png` | — | local-only | CA-018 |
+| REQ-0004 | variables-workbench | `req-0004-variables-workbench.png` | — | local-only | CA-033, CA-023 |
+| REQ-0004 | disabled-missing-blocked | `req-0004-disabled-missing-blocked.png` | — | local-only | CA-021 |
+| REQ-0004 | persistence-resolution | `req-0004-persistence-resolution.png` | — | local-only | CA-022, CA-023 |
+| REQ-0004 | sensitive-variable | `req-0004-sensitive-variable.png` | — | local-only | CA-032, CA-033 |
+| REQ-0005 | workbench-simultaneous | `req-0005-workbench-simultaneous.png` | — | local-only | CA-024 |
+| REQ-0005 | doc-panel-selection | `req-0005-doc-panel-selection.png` | — | local-only | CA-025 |
+| REQ-0005 | narrow-overlay | `req-0005-narrow-overlay.png` | — | local-only | CA-025 |
+| REQ-0006 | save-example | `req-0006-save-example.png` | — | local-only | CA-026, CA-034 |
+| REQ-0006 | examples-list-view | `req-0006-examples-list-view.png` | — | local-only | CA-027, CA-028 |
+| REQ-0006 | masking-confirmation | `req-0006-masking-confirmation.png` | — | local-only | CA-028, CA-034 |
+| REQ-0006 | body-notices | `req-0006-body-notices.png` | — | local-only | CA-035 |
+| REQ-0001 | guided-first-run | `req-0001-guided-first-run.png` | — | local-only | CA-001, CA-010 |
+| REQ-0001 | workbench | `req-0001-workbench.png` | — | local-only | CA-003, CA-005, CA-006, CA-008 |
+| REQ-0001 | setup-summary | `req-0001-setup-summary.png` | — | local-only | CA-001 |
+
+### Observações
+
+- Capturas locais renderizadas em 1440x900 salvo indicação contrária no manifesto.
+- Sem controles de autoria inventados (REQ-0005) e sem campos inventados (REQ-0006).
+- O diretório `temp/stitch-req-wireframes-20261203/` contém os HTMLs fonte usados no fallback local dos REQ-0002..0006.
+- **Atualização 04/12/2026 (REQ-0001):** adicionados 3 protótipos de REQ-0001 em `docs/design-system/prototipos/req-0001/` (manifesto `manifest-req-0001.json`), renderizados localmente via Playwright a partir de HTMLs em `temp/stitch-req-wireframes-20261204/req-0001/`. Stitch MCP não utilizado para download nesta entrega (status `local-only`, sem evidência de artefato Stitch baixado); projeto/design system de referência: `17501169541575151351` / `assets/canvas_node_node_8465174660404502126`.

@@ -1,0 +1,401 @@
+[
+  {
+    "req": "REQ-0002",
+    "variation": "step1-storage-directory",
+    "ca_ids": [
+      "CA-015"
+    ],
+    "rf_rn_ids": [
+      "RF-010",
+      "RN-023"
+    ],
+    "png_path": "docs/design-system/prototipos/req-0002-0006/req-0002-step1-storage-directory.png",
+    "stitch_screen_id": "8e09cb7e4e6641a4a9b3bd3e815da7a6",
+    "stitch_screen_name": "REST Debug — Setup Wizard (Step 1 of 5 - Dark)",
+    "status": "local-only",
+    "notes": "Stitch screen generated in project 17501169541575151351; PNG download blocked (download_file/get_screen returned 'Requested entity was not found' for generated hex-id files; downloadUrl returned 401 without auth). Local HTML prototype rendered via Playwright as evidence."
+  },
+  {
+    "req": "REQ-0002",
+    "variation": "step2-git-setup-existing-repo",
+    "ca_ids": [
+      "CA-015",
+      "CA-016"
+    ],
+    "rf_rn_ids": [
+      "RF-010",
+      "RN-025",
+      "RN-026"
+    ],
+    "png_path": "docs/design-system/prototipos/req-0002-0006/req-0002-step2-git-setup-existing-repo.png",
+    "stitch_screen_id": "56faf06d327e4de6b4846cf88df684d3",
+    "stitch_screen_name": "REST Debug — Setup Wizard (Step 2 of 5: Git Setup)",
+    "status": "local-only",
+    "notes": "Stitch screen generated in project 17501169541575151351; PNG download blocked (download_file/get_screen returned 'Requested entity was not found' for generated hex-id files; downloadUrl returned 401 without auth). Local HTML prototype rendered via Playwright as evidence. Shows 'Use existing repository' selected."
+  },
+  {
+    "req": "REQ-0002",
+    "variation": "step2-git-setup-create-new-repo",
+    "ca_ids": [
+      "CA-015",
+      "CA-017"
+    ],
+    "rf_rn_ids": [
+      "RF-010",
+      "RN-027"
+    ],
+    "png_path": "docs/design-system/prototipos/req-0002-0006/req-0002-step2-git-setup-create-new-repo.png",
+    "stitch_screen_id": "c24d603e2e054a1e8fd23bdede929123",
+    "stitch_screen_name": "REST Debug — Setup (Step 2 of 5: Git Setup)",
+    "status": "local-only",
+    "notes": "Stitch screen generated in project 17501169541575151351; PNG download blocked (download_file/get_screen returned 'Requested entity was not found' for generated hex-id files; downloadUrl returned 401 without auth). Local HTML prototype rendered via Playwright as evidence. Shows 'Create new repository' with HTTP/HTTPS remote and branch."
+  },
+  {
+    "req": "REQ-0002",
+    "variation": "step2-git-setup-invalid-remote",
+    "ca_ids": [
+      "CA-017",
+      "CA-031"
+    ],
+    "rf_rn_ids": [
+      "RF-010",
+      "RN-027",
+      "RN-026"
+    ],
+    "png_path": "docs/design-system/prototipos/req-0002-0006/req-0002-step2-git-setup-invalid-remote.png",
+    "stitch_screen_id": null,
+    "stitch_screen_name": null,
+    "status": "local-only",
+    "notes": "Generated as local HTML prototype and screenshotted via Playwright; no Stitch screen generated for this variation due to download-block recovery focus. Shows field-level error for SSH/invalid remote (RN-027/CA-017), Next disabled, no files written message."
+  },
+  {
+    "req": "REQ-0002",
+    "variation": "step3-endpoints",
+    "ca_ids": [
+      "CA-015"
+    ],
+    "rf_rn_ids": [
+      "RF-010"
+    ],
+    "png_path": "docs/design-system/prototipos/req-0002-0006/req-0002-step3-endpoints.png",
+    "stitch_screen_id": "69374612d6fb481aa653b3b6fa1b3081",
+    "stitch_screen_name": "REST Debug — Setup Wizard (Step 3 of 5: Endpoints)",
+    "status": "local-only",
+    "notes": "Stitch screen generated in project 17501169541575151351; PNG download blocked (download_file/get_screen returned 'Requested entity was not found' for generated hex-id files; downloadUrl returned 401 without auth). Local HTML prototype rendered via Playwright as evidence. Minimal endpoints step; no invented endpoint features."
+  },
+  {
+    "req": "REQ-0002",
+    "variation": "step4-workspace-details",
+    "ca_ids": [
+      "CA-015"
+    ],
+    "rf_rn_ids": [
+      "RF-010"
+    ],
+    "png_path": "docs/design-system/prototipos/req-0002-0006/req-0002-step4-workspace-details.png",
+    "stitch_screen_id": "8ec0639d5d004a009f4a0ca1482f2656",
+    "stitch_screen_name": "REST Debug — Setup Wizard (Step 4 of 5: Workspace Details)",
+    "status": "local-only",
+    "notes": "Stitch screen generated in project 17501169541575151351; PNG download blocked (download_file/get_screen returned 'Requested entity was not found' for generated hex-id files; downloadUrl returned 401 without auth). Local HTML prototype rendered via Playwright as evidence."
+  },
+  {
+    "req": "REQ-0002",
+    "variation": "step5-review-and-create",
+    "ca_ids": [
+      "CA-015",
+      "CA-029"
+    ],
+    "rf_rn_ids": [
+      "RF-010",
+      "RF-022",
+      "RN-023"
+    ],
+    "png_path": "docs/design-system/prototipos/req-0002-0006/req-0002-step5-review-and-create.png",
+    "stitch_screen_id": "9e36f03cb5044bc4be488062747c7c62",
+    "stitch_screen_name": "REST Debug — Setup Wizard (Step 5 of 5 - Dark)",
+    "status": "local-only",
+    "notes": "Stitch screen generated in project 17501169541575151351; PNG download blocked (download_file/get_screen returned 'Requested entity was not found' for generated hex-id files; downloadUrl returned 401 without auth). Local HTML prototype rendered via Playwright as evidence. Review summary includes storage, workspace, git choice, remote, branch, endpoints."
+  },
+  {
+    "req": "REQ-0002",
+    "variation": "rf011-persistence-indicator-states",
+    "ca_ids": [
+      "CA-030",
+      "CA-016"
+    ],
+    "rf_rn_ids": [
+      "RF-011",
+      "RN-026"
+    ],
+    "png_path": "docs/design-system/prototipos/req-0002-0006/req-0002-rf011-persistence-indicator-states.png",
+    "stitch_screen_id": null,
+    "stitch_screen_name": null,
+    "status": "local-only",
+    "notes": "Generated as local HTML prototype and screenshotted via Playwright; no Stitch screen generated for this variation due to download-block recovery focus. Single strip image showing all 4 RF-011 states: unsaved changes, saved not committed, committed, version control unavailable."
+  },
+  {
+    "req": "REQ-0003",
+    "variation": "navigator-selected-endpoint",
+    "ca_ids": [
+      "CA-018"
+    ],
+    "rf_rn_ids": [
+      "RF-012",
+      "RN-028",
+      "RN-031",
+      "RN-049"
+    ],
+    "png_path": "docs/design-system/prototipos/req-0002-0006/req-0003-navigator-selected-endpoint.png",
+    "stitch_screen_id": null,
+    "stitch_screen_name": null,
+    "status": "local-only",
+    "notes": "Local HTML prototype rendered via Playwright (1440x900). Stitch MCP generation not attempted in this pass to prioritize reliable delivery; known Stitch download issue (404/401) documented in req-0002 manifest. Shows navigator with collections/endpoints, selected endpoint ({{base_url}}/orders, POST Create Order) opening in workbench, base address unchanged, workspace-scoped items only."
+  },
+  {
+    "req": "REQ-0003",
+    "variation": "add-request-endpoint",
+    "ca_ids": [
+      "CA-019"
+    ],
+    "rf_rn_ids": [
+      "RF-013",
+      "RF-014",
+      "RN-029",
+      "RN-030",
+      "RN-032"
+    ],
+    "png_path": "docs/design-system/prototipos/req-0002-0006/req-0003-add-request-endpoint.png",
+    "stitch_screen_id": null,
+    "stitch_screen_name": null,
+    "status": "local-only",
+    "notes": "Local HTML prototype rendered via Playwright (1440x900). Shows add-request (stable id/position, target collection only) and add-endpoint (valid absolute http/https address, selectable immediately) states with persistence/sibling-unchanged feedback (RN-032)."
+  },
+  {
+    "req": "REQ-0003",
+    "variation": "invalid-endpoint",
+    "ca_ids": [
+      "CA-020"
+    ],
+    "rf_rn_ids": [
+      "RF-014",
+      "RN-030"
+    ],
+    "png_path": "docs/design-system/prototipos/req-0002-0006/req-0003-invalid-endpoint.png",
+    "stitch_screen_id": null,
+    "stitch_screen_name": null,
+    "status": "local-only",
+    "notes": "Local HTML prototype rendered via Playwright (1440x900). Shows invalid endpoint (ftp://) refused with identified reason, save blocked, and explicit 'No file written' / existing list unchanged state."
+  },
+  {
+    "req": "REQ-0003",
+    "variation": "empty-navigator",
+    "ca_ids": [
+      "CA-018"
+    ],
+    "rf_rn_ids": [
+      "RF-012",
+      "RN-028"
+    ],
+    "png_path": "docs/design-system/prototipos/req-0002-0006/req-0003-empty-navigator.png",
+    "stitch_screen_id": null,
+    "stitch_screen_name": null,
+    "status": "local-only",
+    "notes": "Local HTML prototype rendered via Playwright (1440x900). Implied empty navigator state: no endpoints/collections in active workspace, with clear CTAs to add endpoint/create collection; workspace-scoped."
+  },
+  {
+    "req": "REQ-0004",
+    "variation": "variables-workbench",
+    "ca_ids": [
+      "CA-033",
+      "CA-023"
+    ],
+    "rf_rn_ids": [
+      "RF-015",
+      "RF-017",
+      "RN-033",
+      "RN-034"
+    ],
+    "png_path": "docs/design-system/prototipos/req-0002-0006/req-0004-variables-workbench.png",
+    "stitch_screen_id": null,
+    "stitch_screen_name": null,
+    "status": "local-only",
+    "notes": "Local HTML prototype rendered via Playwright (1440x900). Shows Collection Variables workbench tab easy to locate/change without dialog (CA-033), base_url same-name example resolved from active collection (RN-034/CA-023), separation from environment model, enabled variables and inline edit."
+  },
+  {
+    "req": "REQ-0004",
+    "variation": "disabled-missing-blocked",
+    "ca_ids": [
+      "CA-021"
+    ],
+    "rf_rn_ids": [
+      "RF-016",
+      "RN-035"
+    ],
+    "png_path": "docs/design-system/prototipos/req-0002-0006/req-0004-disabled-missing-blocked.png",
+    "stitch_screen_id": null,
+    "stitch_screen_name": null,
+    "status": "local-only",
+    "notes": "Local HTML prototype rendered via Playwright (1440x900). Shows both CA-021 cases side-by-side: disabled variable reported as 'disabled' with 'Enable variable' action and request not sent; missing variable reported as 'missing' with 'Add variable' action and request not sent. Reports are visually distinct."
+  },
+  {
+    "req": "REQ-0004",
+    "variation": "persistence-resolution",
+    "ca_ids": [
+      "CA-022",
+      "CA-023"
+    ],
+    "rf_rn_ids": [
+      "RF-015",
+      "RF-016",
+      "RF-017",
+      "RN-034",
+      "RN-037",
+      "RN-038"
+    ],
+    "png_path": "docs/design-system/prototipos/req-0002-0006/req-0004-persistence-resolution.png",
+    "stitch_screen_id": null,
+    "stitch_screen_name": null,
+    "status": "local-only",
+    "notes": "Local HTML prototype rendered via Playwright (1440x900). Shows CA-022 restart persistence (all variables listed with values, BETA disabled, GAMMA enabled, no environment document changed) and CA-023 resolution from active collection only with activity trail containing collection value and no other source consulted."
+  },
+  {
+    "req": "REQ-0004",
+    "variation": "sensitive-variable",
+    "ca_ids": [
+      "CA-032",
+      "CA-033"
+    ],
+    "rf_rn_ids": [
+      "RF-015",
+      "RN-036"
+    ],
+    "png_path": "docs/design-system/prototipos/req-0002-0006/req-0004-sensitive-variable.png",
+    "stitch_screen_id": null,
+    "stitch_screen_name": null,
+    "status": "local-only",
+    "notes": "Local HTML prototype rendered via Playwright (1440x900). Shows sensitive variable masked in shared view (name+flag+empty value), local-value-missing state with fill guidance (RSK-19), local filled state conceptually, committed vs local file split (orders.toml empty value / orders.local.toml real value), and trail masked while transmitted real value."
+  },
+  {
+    "req": "REQ-0005",
+    "variation": "workbench-simultaneous",
+    "ca_ids": [
+      "CA-024"
+    ],
+    "rf_rn_ids": [
+      "RF-018",
+      "RN-039",
+      "RN-052"
+    ],
+    "png_path": "docs/design-system/prototipos/req-0002-0006/req-0005-workbench-simultaneous.png",
+    "stitch_screen_id": null,
+    "stitch_screen_name": null,
+    "status": "local-only",
+    "notes": "Local HTML prototype rendered via Playwright (1440x900). Shows simultaneous address, request editor and response viewer visible together with no tab switching (CA-024/RF-018/RN-039). Layout map regions present: navigator left (REQ-0003), center address bar + request editor + response viewer side by side, right documentation panel (REQ-0005), bottom activity console (REQ-0001 RF-007, collapsible). Create Order shown as POST. No invented authoring controls."
+  },
+  {
+    "req": "REQ-0005",
+    "variation": "doc-panel-selection",
+    "ca_ids": [
+      "CA-025"
+    ],
+    "rf_rn_ids": [
+      "RF-019",
+      "RN-041",
+      "RN-042",
+      "RN-043"
+    ],
+    "png_path": "docs/design-system/prototipos/req-0002-0006/req-0005-doc-panel-selection.png",
+    "stitch_screen_id": null,
+    "stitch_screen_name": null,
+    "status": "local-only",
+    "notes": "Local HTML prototype rendered via Playwright (1440x900). Documentation panel follows navigator selection (RN-041), displays read-only endpoint documentation with no editing controls (RF-019/RN-043), and uses shared tokens/catalog conventions (RN-042). Selected endpoint changed to Get Order to demonstrate follow-selection behavior."
+  },
+  {
+    "req": "REQ-0005",
+    "variation": "narrow-overlay",
+    "ca_ids": [
+      "CA-025"
+    ],
+    "rf_rn_ids": [
+      "RN-040"
+    ],
+    "png_path": "docs/design-system/prototipos/req-0002-0006/req-0005-narrow-overlay.png",
+    "stitch_screen_id": null,
+    "stitch_screen_name": null,
+    "status": "local-only",
+    "notes": "Local HTML prototype rendered via Playwright (1440x900 frame representing <1024px behavior). Documentation panel shown as dismissible overlay below 1024px; no clipping of workbench, address/request/response remain visible, close action restores previous layout (CA-025/RN-040)."
+  },
+  {
+    "req": "REQ-0006",
+    "variation": "save-example",
+    "ca_ids": [
+      "CA-026",
+      "CA-034"
+    ],
+    "rf_rn_ids": [
+      "RF-020",
+      "RN-044",
+      "RN-050",
+      "RSK-20"
+    ],
+    "png_path": "docs/design-system/prototipos/req-0002-0006/req-0006-save-example.png",
+    "stitch_screen_id": null,
+    "stitch_screen_name": null,
+    "status": "local-only",
+    "notes": "Local HTML prototype rendered via Playwright (1440x900). Save captured response as named example from a real send (RF-020/CA-026/RN-044). Dialog shows exact response body to be stored and mandatory confirmation warning that response-only values are not masked (CA-034/RN-050/RSK-20); nothing saved without explicit confirmation."
+  },
+  {
+    "req": "REQ-0006",
+    "variation": "examples-list-view",
+    "ca_ids": [
+      "CA-027",
+      "CA-028"
+    ],
+    "rf_rn_ids": [
+      "RF-021",
+      "RN-044",
+      "RN-045",
+      "RN-046",
+      "RN-047"
+    ],
+    "png_path": "docs/design-system/prototipos/req-0002-0006/req-0006-examples-list-view.png",
+    "stitch_screen_id": null,
+    "stitch_screen_name": null,
+    "status": "local-only",
+    "notes": "Local HTML prototype rendered via Playwright (1440x900). Examples list/view for a request with explicit curation (no automatic history, CA-027/RN-044/RF-021). Opened example shows request snapshot masked next to captured response (CA-028/RN-045/RN-046), structured content formatted (RN-047)."
+  },
+  {
+    "req": "REQ-0006",
+    "variation": "masking-confirmation",
+    "ca_ids": [
+      "CA-028",
+      "CA-034"
+    ],
+    "rf_rn_ids": [
+      "RN-045",
+      "RN-046",
+      "RN-050",
+      "RSK-20"
+    ],
+    "png_path": "docs/design-system/prototipos/req-0002-0006/req-0006-masking-confirmation.png",
+    "stitch_screen_id": null,
+    "stitch_screen_name": null,
+    "status": "local-only",
+    "notes": "Local HTML prototype rendered via Playwright (1440x900). Focused state: sensitive request values masked in snapshot (CA-028/RN-046) while response-only secret remains visible and is explicitly called out; confirmation warning and explicit confirmation required before save (CA-034/RN-050/RSK-20). No invented fields."
+  },
+  {
+    "req": "REQ-0006",
+    "variation": "body-notices",
+    "ca_ids": [
+      "CA-035"
+    ],
+    "rf_rn_ids": [
+      "RN-051"
+    ],
+    "png_path": "docs/design-system/prototipos/req-0002-0006/req-0006-body-notices.png",
+    "stitch_screen_id": null,
+    "stitch_screen_name": null,
+    "status": "local-only",
+    "notes": "Local HTML prototype rendered via Playwright (1440x900). Shows body-not-UTF-8/binary notice state: body replaced by notice, example keeps status/elapsed/headers/content type/size (CA-035/RN-051). Shows max-size notice state: body not saved above configured limit; example keeps status/elapsed/headers with notice; limit value defined in specification (RN-051)."
+  }
+]

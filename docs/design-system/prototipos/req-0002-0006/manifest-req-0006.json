@@ -1,0 +1,46 @@
+[
+  {
+    "req": "REQ-0006",
+    "variation": "save-example",
+    "ca_ids": ["CA-026", "CA-034"],
+    "rf_rn_ids": ["RF-020", "RN-044", "RN-050", "RSK-20"],
+    "png_path": "docs/design-system/prototipos/req-0002-0006/req-0006-save-example.png",
+    "stitch_screen_id": null,
+    "stitch_screen_name": null,
+    "status": "local-only",
+    "notes": "Local HTML prototype rendered via Playwright (1440x900). Save captured response as named example from a real send (RF-020/CA-026/RN-044). Dialog shows exact response body to be stored and mandatory confirmation warning that response-only values are not masked (CA-034/RN-050/RSK-20); nothing saved without explicit confirmation."
+  },
+  {
+    "req": "REQ-0006",
+    "variation": "examples-list-view",
+    "ca_ids": ["CA-027", "CA-028"],
+    "rf_rn_ids": ["RF-021", "RN-044", "RN-045", "RN-046", "RN-047"],
+    "png_path": "docs/design-system/prototipos/req-0002-0006/req-0006-examples-list-view.png",
+    "stitch_screen_id": null,
+    "stitch_screen_name": null,
+    "status": "local-only",
+    "notes": "Local HTML prototype rendered via Playwright (1440x900). Examples list/view for a request with explicit curation (no automatic history, CA-027/RN-044/RF-021). Opened example shows request snapshot masked next to captured response (CA-028/RN-045/RN-046), structured content formatted (RN-047)."
+  },
+  {
+    "req": "REQ-0006",
+    "variation": "masking-confirmation",
+    "ca_ids": ["CA-028", "CA-034"],
+    "rf_rn_ids": ["RN-045", "RN-046", "RN-050", "RSK-20"],
+    "png_path": "docs/design-system/prototipos/req-0002-0006/req-0006-masking-confirmation.png",
+    "stitch_screen_id": null,
+    "stitch_screen_name": null,
+    "status": "local-only",
+    "notes": "Local HTML prototype rendered via Playwright (1440x900). Focused state: sensitive request values masked in snapshot (CA-028/RN-046) while response-only secret remains visible and is explicitly called out; confirmation warning and explicit confirmation required before save (CA-034/RN-050/RSK-20). No invented fields."
+  },
+  {
+    "req": "REQ-0006",
+    "variation": "body-notices",
+    "ca_ids": ["CA-035"],
+    "rf_rn_ids": ["RN-051"],
+    "png_path": "docs/design-system/prototipos/req-0002-0006/req-0006-body-notices.png",
+    "stitch_screen_id": null,
+    "stitch_screen_name": null,
+    "status": "local-only",
+    "notes": "Local HTML prototype rendered via Playwright (1440x900). Shows body-not-UTF-8/binary notice state: body replaced by notice, example keeps status/elapsed/headers/content type/size (CA-035/RN-051). Shows max-size notice state: body not saved above configured limit; example keeps status/elapsed/headers with notice; limit value defined in specification (RN-051)."
+  }
+]

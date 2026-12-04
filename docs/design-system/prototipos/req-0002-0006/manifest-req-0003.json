@@ -1,0 +1,46 @@
+[
+  {
+    "req": "REQ-0003",
+    "variation": "navigator-selected-endpoint",
+    "ca_ids": ["CA-018"],
+    "rf_rn_ids": ["RF-012", "RN-028", "RN-031", "RN-049"],
+    "png_path": "docs/design-system/prototipos/req-0002-0006/req-0003-navigator-selected-endpoint.png",
+    "stitch_screen_id": null,
+    "stitch_screen_name": null,
+    "status": "local-only",
+    "notes": "Local HTML prototype rendered via Playwright (1440x900). Stitch MCP generation not attempted in this pass to prioritize reliable delivery; known Stitch download issue (404/401) documented in req-0002 manifest. Shows navigator with collections/endpoints, selected endpoint ({{base_url}}/orders, POST Create Order) opening in workbench, base address unchanged, workspace-scoped items only."
+  },
+  {
+    "req": "REQ-0003",
+    "variation": "add-request-endpoint",
+    "ca_ids": ["CA-019"],
+    "rf_rn_ids": ["RF-013", "RF-014", "RN-029", "RN-030", "RN-032"],
+    "png_path": "docs/design-system/prototipos/req-0002-0006/req-0003-add-request-endpoint.png",
+    "stitch_screen_id": null,
+    "stitch_screen_name": null,
+    "status": "local-only",
+    "notes": "Local HTML prototype rendered via Playwright (1440x900). Shows add-request (stable id/position, target collection only) and add-endpoint (valid absolute http/https address, selectable immediately) states with persistence/sibling-unchanged feedback (RN-032)."
+  },
+  {
+    "req": "REQ-0003",
+    "variation": "invalid-endpoint",
+    "ca_ids": ["CA-020"],
+    "rf_rn_ids": ["RF-014", "RN-030"],
+    "png_path": "docs/design-system/prototipos/req-0002-0006/req-0003-invalid-endpoint.png",
+    "stitch_screen_id": null,
+    "stitch_screen_name": null,
+    "status": "local-only",
+    "notes": "Local HTML prototype rendered via Playwright (1440x900). Shows invalid endpoint (ftp://) refused with identified reason, save blocked, and explicit 'No file written' / existing list unchanged state."
+  },
+  {
+    "req": "REQ-0003",
+    "variation": "empty-navigator",
+    "ca_ids": ["CA-018"],
+    "rf_rn_ids": ["RF-012", "RN-028"],
+    "png_path": "docs/design-system/prototipos/req-0002-0006/req-0003-empty-navigator.png",
+    "stitch_screen_id": null,
+    "stitch_screen_name": null,
+    "status": "local-only",
+    "notes": "Local HTML prototype rendered via Playwright (1440x900). Implied empty navigator state: no endpoints/collections in active workspace, with clear CTAs to add endpoint/create collection; workspace-scoped."
+  }
+]

@@ -1,0 +1,136 @@
+[
+  {
+    "req": "REQ-0002",
+    "variation": "step1-storage-directory",
+    "ca_ids": [
+      "CA-015"
+    ],
+    "rf_rn_ids": [
+      "RF-010",
+      "RN-023"
+    ],
+    "png_path": "docs/design-system/prototipos/req-0002-0006/req-0002-step1-storage-directory.png",
+    "stitch_screen_id": "8e09cb7e4e6641a4a9b3bd3e815da7a6",
+    "stitch_screen_name": "REST Debug — Setup Wizard (Step 1 of 5 - Dark)",
+    "status": "local-only",
+    "notes": "Stitch screen generated in project 17501169541575151351; PNG download blocked (download_file/get_screen returned 'Requested entity was not found' for generated hex-id files; downloadUrl returned 401 without auth). Local HTML prototype rendered via Playwright as evidence."
+  },
+  {
+    "req": "REQ-0002",
+    "variation": "step2-git-setup-existing-repo",
+    "ca_ids": [
+      "CA-015",
+      "CA-016"
+    ],
+    "rf_rn_ids": [
+      "RF-010",
+      "RN-025",
+      "RN-026"
+    ],
+    "png_path": "docs/design-system/prototipos/req-0002-0006/req-0002-step2-git-setup-existing-repo.png",
+    "stitch_screen_id": "56faf06d327e4de6b4846cf88df684d3",
+    "stitch_screen_name": "REST Debug — Setup Wizard (Step 2 of 5: Git Setup)",
+    "status": "local-only",
+    "notes": "Stitch screen generated in project 17501169541575151351; PNG download blocked (download_file/get_screen returned 'Requested entity was not found' for generated hex-id files; downloadUrl returned 401 without auth). Local HTML prototype rendered via Playwright as evidence. Shows 'Use existing repository' selected."
+  },
+  {
+    "req": "REQ-0002",
+    "variation": "step2-git-setup-create-new-repo",
+    "ca_ids": [
+      "CA-015",
+      "CA-017"
+    ],
+    "rf_rn_ids": [
+      "RF-010",
+      "RN-027"
+    ],
+    "png_path": "docs/design-system/prototipos/req-0002-0006/req-0002-step2-git-setup-create-new-repo.png",
+    "stitch_screen_id": "c24d603e2e054a1e8fd23bdede929123",
+    "stitch_screen_name": "REST Debug — Setup (Step 2 of 5: Git Setup)",
+    "status": "local-only",
+    "notes": "Stitch screen generated in project 17501169541575151351; PNG download blocked (download_file/get_screen returned 'Requested entity was not found' for generated hex-id files; downloadUrl returned 401 without auth). Local HTML prototype rendered via Playwright as evidence. Shows 'Create new repository' with HTTP/HTTPS remote and branch."
+  },
+  {
+    "req": "REQ-0002",
+    "variation": "step2-git-setup-invalid-remote",
+    "ca_ids": [
+      "CA-017",
+      "CA-031"
+    ],
+    "rf_rn_ids": [
+      "RF-010",
+      "RN-027",
+      "RN-026"
+    ],
+    "png_path": "docs/design-system/prototipos/req-0002-0006/req-0002-step2-git-setup-invalid-remote.png",
+    "stitch_screen_id": null,
+    "stitch_screen_name": null,
+    "status": "local-only",
+    "notes": "Generated as local HTML prototype and screenshotted via Playwright; no Stitch screen generated for this variation due to download-block recovery focus. Shows field-level error for SSH/invalid remote (RN-027/CA-017), Next disabled, no files written message."
+  },
+  {
+    "req": "REQ-0002",
+    "variation": "step3-endpoints",
+    "ca_ids": [
+      "CA-015"
+    ],
+    "rf_rn_ids": [
+      "RF-010"
+    ],
+    "png_path": "docs/design-system/prototipos/req-0002-0006/req-0002-step3-endpoints.png",
+    "stitch_screen_id": "69374612d6fb481aa653b3b6fa1b3081",
+    "stitch_screen_name": "REST Debug — Setup Wizard (Step 3 of 5: Endpoints)",
+    "status": "local-only",
+    "notes": "Stitch screen generated in project 17501169541575151351; PNG download blocked (download_file/get_screen returned 'Requested entity was not found' for generated hex-id files; downloadUrl returned 401 without auth). Local HTML prototype rendered via Playwright as evidence. Minimal endpoints step; no invented endpoint features."
+  },
+  {
+    "req": "REQ-0002",
+    "variation": "step4-workspace-details",
+    "ca_ids": [
+      "CA-015"
+    ],
+    "rf_rn_ids": [
+      "RF-010"
+    ],
+    "png_path": "docs/design-system/prototipos/req-0002-0006/req-0002-step4-workspace-details.png",
+    "stitch_screen_id": "8ec0639d5d004a009f4a0ca1482f2656",
+    "stitch_screen_name": "REST Debug — Setup Wizard (Step 4 of 5: Workspace Details)",
+    "status": "local-only",
+    "notes": "Stitch screen generated in project 17501169541575151351; PNG download blocked (download_file/get_screen returned 'Requested entity was not found' for generated hex-id files; downloadUrl returned 401 without auth). Local HTML prototype rendered via Playwright as evidence."
+  },
+  {
+    "req": "REQ-0002",
+    "variation": "step5-review-and-create",
+    "ca_ids": [
+      "CA-015",
+      "CA-029"
+    ],
+    "rf_rn_ids": [
+      "RF-010",
+      "RF-022",
+      "RN-023"
+    ],
+    "png_path": "docs/design-system/prototipos/req-0002-0006/req-0002-step5-review-and-create.png",
+    "stitch_screen_id": "9e36f03cb5044bc4be488062747c7c62",
+    "stitch_screen_name": "REST Debug — Setup Wizard (Step 5 of 5 - Dark)",
+    "status": "local-only",
+    "notes": "Stitch screen generated in project 17501169541575151351; PNG download blocked (download_file/get_screen returned 'Requested entity was not found' for generated hex-id files; downloadUrl returned 401 without auth). Local HTML prototype rendered via Playwright as evidence. Review summary includes storage, workspace, git choice, remote, branch, endpoints."
+  },
+  {
+    "req": "REQ-0002",
+    "variation": "rf011-persistence-indicator-states",
+    "ca_ids": [
+      "CA-030",
+      "CA-016"
+    ],
+    "rf_rn_ids": [
+      "RF-011",
+      "RN-026"
+    ],
+    "png_path": "docs/design-system/prototipos/req-0002-0006/req-0002-rf011-persistence-indicator-states.png",
+    "stitch_screen_id": null,
+    "stitch_screen_name": null,
+    "status": "local-only",
+    "notes": "Generated as local HTML prototype and screenshotted via Playwright; no Stitch screen generated for this variation due to download-block recovery focus. Single strip image showing all 4 RF-011 states: unsaved changes, saved not committed, committed, version control unavailable."
+  }
+]

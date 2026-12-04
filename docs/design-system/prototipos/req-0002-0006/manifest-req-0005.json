@@ -1,0 +1,35 @@
+[
+  {
+    "req": "REQ-0005",
+    "variation": "workbench-simultaneous",
+    "ca_ids": ["CA-024"],
+    "rf_rn_ids": ["RF-018", "RN-039", "RN-052"],
+    "png_path": "docs/design-system/prototipos/req-0002-0006/req-0005-workbench-simultaneous.png",
+    "stitch_screen_id": null,
+    "stitch_screen_name": null,
+    "status": "local-only",
+    "notes": "Local HTML prototype rendered via Playwright (1440x900). Shows simultaneous address, request editor and response viewer visible together with no tab switching (CA-024/RF-018/RN-039). Layout map regions present: navigator left (REQ-0003), center address bar + request editor + response viewer side by side, right documentation panel (REQ-0005), bottom activity console (REQ-0001 RF-007, collapsible). Create Order shown as POST. No invented authoring controls."
+  },
+  {
+    "req": "REQ-0005",
+    "variation": "doc-panel-selection",
+    "ca_ids": ["CA-025"],
+    "rf_rn_ids": ["RF-019", "RN-041", "RN-042", "RN-043"],
+    "png_path": "docs/design-system/prototipos/req-0002-0006/req-0005-doc-panel-selection.png",
+    "stitch_screen_id": null,
+    "stitch_screen_name": null,
+    "status": "local-only",
+    "notes": "Local HTML prototype rendered via Playwright (1440x900). Documentation panel follows navigator selection (RN-041), displays read-only endpoint documentation with no editing controls (RF-019/RN-043), and uses shared tokens/catalog conventions (RN-042). Selected endpoint changed to Get Order to demonstrate follow-selection behavior."
+  },
+  {
+    "req": "REQ-0005",
+    "variation": "narrow-overlay",
+    "ca_ids": ["CA-025"],
+    "rf_rn_ids": ["RN-040"],
+    "png_path": "docs/design-system/prototipos/req-0002-0006/req-0005-narrow-overlay.png",
+    "stitch_screen_id": null,
+    "stitch_screen_name": null,
+    "status": "local-only",
+    "notes": "Local HTML prototype rendered via Playwright (1440x900 frame representing <1024px behavior). Documentation panel shown as dismissible overlay below 1024px; no clipping of workbench, address/request/response remain visible, close action restores previous layout (CA-025/RN-040)."
+  }
+]

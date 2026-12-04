@@ -28,11 +28,11 @@ stale_after: "2027-03-02"
 domain:
   artifact_id: "did-req-0001"
   title_pt: "Data Dictionary — Persisted documents"
-  version: 1.2.0
+  version: 1.3.0
   skill_version: "documentation@2.0.1"
   author: "Rodrigo Araujo Barbosa"
   created: "02/12/2026"
-  updated: "02/12/2026"
+  updated: "03/12/2026"
   language: en
   language_note: "Repository AGENTS.md requires all project documentation in English; the documentation skill default (pt-BR) is overridden by the proximity rule (AGENTS.md, Section 5)."
 ---
@@ -90,9 +90,9 @@ domain:
 | `workspace.toml` | `git.enabled` | boolean | No | Whether the version-control panel acts on this workspace (`RN-019`); serde default `false` (`workspace.rs:22`) | Public |
 | `workspace.toml` | `git.auto_init` | boolean | No | Whether a repository may be created on demand; serde default `false` (`workspace.rs:25`) | Public |
 | `workspace.toml` | `git.remote_name` | string, optional | No | Name of the remote; `origin` when absent | Public |
-| `workspace.toml` | `git.remote_url` | string, optional | No | Address of the remote; may carry a credential, therefore excluded from version control by the ignore file (`RN-020`) | **Sensitive** |
+| `workspace.toml` | `git.remote_url` | string, optional | No | Address of the remote. The repository address is stored in `workspace.toml` inside the workspace folder (`workspace.rs:351-352`). The ignore file written by the setup contains only `*.local.toml` and `.env.local` (`wizard.rs:255-259`), so the workspace document is versioned and an address with an embedded credential would be committed. Until the setup strips or refuses embedded credentials, users must use a credential helper or an address without credentials. Open implementation pendência, owner `implementer` (`⏳ PENDENTE [implementation] — dono: implementer`). | **Sensitive** |
 | `workspace.toml` | `git.branch` | string, optional | No | Branch used when a repository is created; `main` when absent | Public |
-| `workspace.toml` | `endpoints[]` | array | No | Initial addresses registered during the first run; sorted by identifier when loaded | Public |
+| `workspace.toml` | `endpoints[]` | array | No | Initial addresses registered during the first run; sorted by identifier when loaded. These entries are initial base addresses registered by the workspace setup; they are not endpoints in the sense of REQ-0003, where an endpoint is a stored request address written as `{{base_url}}/path`. | Public |
 | `workspace.toml` | `endpoints[].id` | string | Yes | Stable identifier, `ep_` prefix, numbered from 1 | Public |
 | `workspace.toml` | `endpoints[].label` | string | Yes | Human-readable label | Public |
 | `workspace.toml` | `endpoints[].base_url` | string | Yes | Absolute address starting with `http://` or `https://` (`RN-004`) | Public |
@@ -248,6 +248,7 @@ The remaining divergences found in this alignment were documentation defects and
 | 02/12/2026 | Rodrigo Araujo Barbosa | 1.0.0 | Data dictionary created for the persisted documents |
 | 02/12/2026 | Rodrigo Araujo Barbosa | 1.1.0 | Aligned field by field with the wave 1 core: added Section 7.1 with the implemented Rust types and serde defaults; recorded `schema_version: u32 = 1`; corrected `git.enabled` and `git.auto_init` from required to optional with default `false`; added `WorkspaceWarning`, the `LoadedWorkspace` and `ExecutionResult` `kind` discriminators and the `DebugEvent` `direction` tag; filed the `serialize_toml` / `toml_serialize` duplication as a pendência. No requirement identifier was changed |
 | 02/12/2026 | Rodrigo Araujo Barbosa | 1.2.0 | Aligned Section 7.1.5 with the wave 3 HTTP surface: added `CapturedResponse.display_body` and its raw `body` counterpart, the `ExecutionResult` payload fields and the public execution signature; refreshed the `config.rs` line references; recorded that `config.toml` has no `[git]` table and that git settings belong to `workspace.toml`. Traceability: `RF-006`, `RN-012`, `RN-016`, `CA-006`, `CA-007`, `CA-012`. No requirement identifier was changed |
+| 03/12/2026 | Rodrigo Araujo Barbosa | 1.3.0 | Review corrections: recorded that the repository address is stored in the versioned `workspace.toml` and that the ignore file written by the setup contains only `*.local.toml` and `.env.local`, with an open implementation pendência for an address with an embedded credential; clarified that the `endpoints[]` entries are initial base addresses and not endpoints in the sense of `REQ-0003`. No field definition was changed |
 
 ### 8.2 Clarification Log
 
@@ -267,3 +268,5 @@ The remaining divergences found in this alignment were documentation defects and
 | 02/12/2026 | Does the dictionary now describe the API-facing serializable shapes? | Yes, in Section 7.1.5: `WorkspaceWarning`, the `kind` discriminators of `LoadedWorkspace` and `ExecutionResult`, and the `direction` tag of `DebugEvent`. They are contract shapes, not persisted fields | Resolved | T-015 alignment | Section 7.1 |
 | 02/12/2026 | Does the captured response carry a formatted body? | Yes. `CapturedResponse` (`http.rs:92`) keeps the raw `body` and adds `display_body`, produced by `pretty_print_json` (`http.rs:146`, `http.rs:319`); non-JSON bytes pass through unchanged. The field is API-facing and is not persisted | Resolved | W3 wave sync | Section 7.1.5, `RF-006`, `RN-016`, `CA-006` |
 | 02/12/2026 | Does `config.toml` carry the git settings captured by the wizard? | No. `AppSettings` (`config.rs:89-102`) declares only `active_workspace_id`, `theme`, `request_timeout_secs` and `mask_secrets_in_debug`; `mask_secrets_in_debug` defaults to `true` (`config.rs:83`, `config.rs:110`). Git settings are captured by the wizard into `workspace.toml` `[git]` through `GitConfig` (`workspace.rs:340-355`), as shown in Section 5.2 of the specification. The divergence was a misplaced statement in the specification, not a missing implementation; no implementer pendência is warranted | Resolved | T-026 divergence | Sections 2, 3 and 7.1.1, `RF-001`, `RN-020` |
+| 03/12/2026 | Is the repository address excluded from version control? | No. It is stored in `workspace.toml` (`workspace.rs:351-352`) and the ignore file written by the setup contains only `*.local.toml` and `.env.local` (`wizard.rs:255-259`), so an address with an embedded credential would be committed. Filed as an open implementation pendência for the implementer | Resolved with pendência | Review of REQ-0002..REQ-0006 | Section 3, `git.remote_url` |
+| 03/12/2026 | Are the `endpoints[]` entries of the workspace document endpoints? | No. They are initial base addresses registered by the workspace setup; an endpoint as defined by `REQ-0003` is a stored request address written as `{{base_url}}/path` | Resolved | Review of REQ-0002..REQ-0006 | Section 3, `endpoints[]` |

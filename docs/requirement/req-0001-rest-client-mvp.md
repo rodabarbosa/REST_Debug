@@ -28,11 +28,11 @@ stale_after: "2027-03-02"
 domain:
   artifact_id: "req-0001"
   title_pt: "REST Client MVP"
-  version: 1.2.0
+  version: 1.4.0
   skill_version: "documentation@2.0.1"
   author: "Rodrigo Araujo Barbosa"
   created: "02/12/2026"
-  updated: "02/12/2026"
+  updated: "04/12/2026"
   bundle: "flat"
   language: en
   language_note: "Repository AGENTS.md requires all project documentation in English; the documentation skill default (pt-BR) is overridden by the proximity rule (AGENTS.md, Section 5)."
@@ -268,65 +268,23 @@ And no collection of one workspace appears in the other
 
 ### 7.1 Guided first run
 
-```text
-+-------------------------------------------------------------------+
-|  REST Debug — Welcome                                             |
-+-------------------------------------------------------------------+
-|  Step 2 of 5   Data folder                                         |
-|                                                                   |
-|  Where should your work be stored?                                |
-|  [ C:\Users\you\ApiClientData            ]  [ Choose folder ]    |
-|  [x] Create this folder if it does not exist                      |
-|                                                                   |
-|  Version control                                                  |
-|  ( ) Skip for now                                                 |
-|  ( ) Use the repository already in this folder                    |
-|  ( ) Create a new repository                                      |
-|        Remote address [ https://github.com/org/api-collections ]  |
-|        Branch          [ main ]                                   |
-|                                                                   |
-|                    [ Back ]                [ Continue ]           |
-+-------------------------------------------------------------------+
-```
+![REQ-0001 — Guided first run](../design-system/prototipos/req-0001/req-0001-guided-first-run.png)
+
+*Figure 7.1 — Guided first run (Step 2 of 5: Data folder). Covers CA-001, CA-010; RF-001.*
 
 ### 7.2 Workbench
 
-```text
-+-------------------------------------------------------------------+
-|  REST Debug    Workspace: Core API [v]      Environment: Dev [v]   |
-+-------------------+-----------------------------------------------+
-| COLLECTIONS       |  Method [GET v]  URL [ {{BASE_URL}}/orders ]    |
-|  Orders           |                          [ Send ]            |
-|    Create Order   |  Params  [dry_run=false (on)]                    |
-|    Get Order      |  Headers [Accept: application/json]              |
-|  Users            |  Body    [none | json | raw | form]               |
-|  [+ new]          +-----------------------------------------------+
-|                   |  ANSWER  200 OK   148 ms   1.2 KB              |
-|                   |  [ Body ] [ Headers ]                           |
-|                   |  { "status": "created" }                        |
-+-------------------+-----------------------------------------------+
-| ACTIVITY  [Clear] [Filter______] [Copy]                           |
-|  > OUT  10:15:02  GET  {{BASE_URL}}/orders                       |
-|  < IN   10:15:02  200  148 ms                                    |
-+-------------------------------------------------------------------+
-```
+![REQ-0001 — Workbench](../design-system/prototipos/req-0001/req-0001-workbench.png)
+
+*Figure 7.2 — Workbench with collections, request, answer and activity trail. Covers CA-003, CA-005, CA-006, CA-008; RF-003, RF-005, RF-006, RF-007.*
 
 ### 7.3 Setup summary
 
-```text
-+-------------------------------------------------------------------+
-|  Review and create                                                |
-+-------------------------------------------------------------------+
-|  Data folder   C:\Users\you\ApiClientData                         |
-|  Version ctrl  New repository, remote origin, branch main         |
-|  Addresses     Local Docker  ->  http://localhost:8080            |
-|                Staging / Dev ->  https://api-dev.exemplo.com      |
-|  Workspace     Core API                                         |
-|  Environment   Dev  (variable BASE_URL)                           |
-|                                                                   |
-|                   [ Back ]                [ Create workspace ]    |
-+-------------------------------------------------------------------+
-```
+![REQ-0001 — Setup summary](../design-system/prototipos/req-0001/req-0001-setup-summary.png)
+
+*Figure 7.3 — Review and create summary. Covers CA-001; RF-001.*
+
+Prototypes created in Google Stitch (project `17501169541575151351`, design system `assets/canvas_node_node_8465174660404502126`) for the wireframe variations documented in this requirement. Each variation has its own image. Reproduction instructions and traceability: [Visual standard §19](../design-system/padrao-visual.md#19-protótipos-de-requisitos-req-0002req-0006--google-stitch) and [manifest-req-0001.json](../design-system/prototipos/req-0001/manifest-req-0001.json). Status: local-only (Playwright-rendered from HTML; no Stitch screen download evidence).
 
 ## 8. Quality Requirements (Business Language)
 
@@ -385,7 +343,7 @@ The visual standard that serves `RF-009` and `RN-022` is recorded in [the visual
 
 | Name | Role | Decision | Date | Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| Rodrigo Araujo Barbosa | Repository owner / product owner | Pending | — | Approval pending; scope derived from the product roadmap and the repository roadmap |
+| Rodrigo Araujo Barbosa | Repository owner / product owner | Approved | 04/12/2026 | Approved by the user in chat (04/12/2026) after REQ-0001 prototype images were integrated; spec documents requested/created. |
 
 ## 13. Change History and Clarification Log
 
@@ -398,6 +356,8 @@ The visual standard that serves `RF-009` and `RN-022` is recorded in [the visual
 | 02/12/2026 | Rodrigo Araujo Barbosa | 1.0.0 | Synchronised with the foundation scaffold: the two documentation decisions of this wave — the strict-JSON traceability exemption and the two-clause reading of `CA-009` — recorded in the Clarification Log. The scope, the rules and the acceptance criteria of the requirement are unchanged and no criterion was weakened |
 | 02/12/2026 | Rodrigo Araujo Barbosa | 1.1.0 | Convergence with the architecture decision records: Section 11.1 maps each of the six decisions of issue #2 to the requirement identifiers it serves. The scope, the wording and the count of the identifiers are unchanged and no acceptance criterion was altered |
 | 02/12/2026 | Rodrigo Araujo Barbosa | 1.2.0 | Linked the visual standard from Section 11.1 for `RF-009` and `RN-022`; no identifier, rule or acceptance criterion was changed |
+| 03/12/2026 | Rodrigo Araujo Barbosa | 1.3.0 | Review of REQ-0002..REQ-0006 recorded in the Clarification Log: the decision of 03/12/2026 that collection variables become the only place of variables of the application, with the revision of this requirement pending; the repository address versioned in the workspace document, where an embedded credential would be committed; and the absence of a functional rule and an acceptance test for the deletion of collections and environments. No functional requirement, business rule or acceptance criterion of this document was rewritten |
+| 04/12/2026 | Rodrigo Araujo Barbosa | 1.4.0 | Integrated REQ-0001 prototype PNGs (7.1-7.3) replacing ASCII wireframes; recorded user approval in §12; no RF/RN/CA semantics changed. |
 
 ### 13.2 Clarification Log (Scope and Business)
 
@@ -415,3 +375,7 @@ The visual standard that serves `RF-009` and `RN-022` is recorded in [the visual
 | 02/12/2026 | How are the two clauses of `CA-009` satisfied together — the four catalogs carrying an identical key set, and the browser observing the English text for a key absent from a catalog? | The static `npm run check:i18n` check covers the identical key set. The second clause is observed at runtime: the browser test loads a catalog that lacks one key — served through Playwright route interception, without modifying the versioned catalogs — and asserts the English text is shown. | Resolved | Implementation | None. The criterion is satisfied as written; its text, command and failure condition are unchanged and no acceptance criterion is weakened. |
 | 02/12/2026 | Where is the link between the requirement and the architecture decisions? | In Section 11.1, which maps each of the six decision records to the requirement identifiers it serves; no identifier, rule or acceptance criterion is altered | Resolved | Convergence | Section 11.1; documentation traceability only |
 | 02/12/2026 | Where is the visual standard that serves the theming requirement? | In `docs/design-system/padrao-visual.md`, indexed from the documentation root and linked from Section 11.1; it governs `RF-009` and `RN-022` without changing any identifier, rule or acceptance criterion | Resolved | Convergence | Section 11.1; documentation traceability only |
+| 03/12/2026 | Where do the variables of the application live? | User decision of 03/12/2026, verbatim: "crie variaveis apenas por colletion" and "o usuário deverá cria-la na collection. deve ser facil e localizar, incluir ou alterar esta variavel na UI". Confirmed with the option "Só variáveis de collection (Recomendado)": collection variables become the only place of variables of the application and environments stop defining variables. Affected items: `RF-005` and every rule that resolves, masks or persists variables through environments (`RF-004`, `RN-012`, `RN-020`, `CA-004`, `CA-005`, `CA-007`, `CA-011`, `CA-014`), the base address variable seeded by the setup (`wizard.rs:106`, `wizard.rs:125`) and the environment commands of the interface command contract. This requirement is revised in a later step and the already implemented environment parts are adapted in a later implementation wave, outside the review fix of 03/12/2026. Owner: `writer`. | Accepted — revision pending | Review of REQ-0002..REQ-0006 | `RF-004`, `RF-005`, `RN-012`, `RN-020`; Sections 7.2 and 7.3 |
+| 03/12/2026 | Is a credential embedded in the repository address excluded from version control? | No. The setup stores the repository address in the workspace document (`wizard.rs:233-248`) and `remote_url` is serialized whenever it is set (`workspace.rs:351-352`), so the address is versioned and an embedded credential would be committed. The ignore file written by the setup contains only `*.local.toml` and `.env.local` (`wizard.rs:255-259`). Owner: `implementer`. | Open | Review of REQ-0002..REQ-0006 | `RF-001`, `RF-008`, `RN-020`; `RSK-01` |
+| 03/12/2026 | How are collections and environments deleted? | Deletion of collections and environments has no functional rule and no acceptance test in this requirement. Owner: `writer`. | Open | Review of REQ-0002..REQ-0006 | `RF-002`, `RF-003`; Section 6 (no criterion) |
+| 04/12/2026 | Is REQ-0001 approved after prototype integration? | User approved REQ-0001 in chat (04/12/2026) after prototype images were integrated and requested spec document creation. | Resolved | User chat (04/12/2026) | Section 12; no RF/RN/CA semantics changed |
