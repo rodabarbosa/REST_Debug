@@ -1,0 +1,40 @@
+/* req-0001 · RF-001..RF-009 — Global styles of the application shell.
+ *
+ * Every colour comes from the semantic tokens declared in
+ * `src/lib/theme/tokens.css`; no raw colour literal is allowed here.
+ */
+
+@import "./lib/theme/tokens.css";
+
+* {
+  box-sizing: border-box;
+  scrollbar-color: var(--color-scrollbar-thumb) var(--color-scrollbar-track);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  line-height: var(--line-height);
+}
+
+/* D-16: the shell used to force a 15px body size. It now follows the user's
+   browser preference (100%), leaving the root at its default 16px. */
+body {
+  font-size: 100%;
+}
+
+::selection {
+  background-color: var(--color-selection);
+  color: var(--color-text);
+}
+
+#app {
+  height: 100dvh;
+  overflow: hidden;
+}

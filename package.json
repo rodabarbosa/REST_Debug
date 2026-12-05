@@ -1,0 +1,34 @@
+{
+  "name": "rest-debug",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "REST Debug — cross-platform client for exploring, testing and debugging APIs.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "tauri": "tauri",
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "build": "vite build",
+    "check:i18n": "node scripts/check-i18n-keys.mjs",
+    "check:tokens": "node scripts/check-design-tokens.mjs",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "2.13.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.0",
+    "@sveltejs/vite-plugin-svelte": "7.3.2",
+    "@tauri-apps/cli": "2.13.0",
+    "@tsconfig/svelte": "5.0.9",
+    "@types/node": "26.6.11",
+    "svelte": "5.59.2",
+    "svelte-check": "4.7.9",
+    "typescript": "6.0.3",
+    "vite": "8.4.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

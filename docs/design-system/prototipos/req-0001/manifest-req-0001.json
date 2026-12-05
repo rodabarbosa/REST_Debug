@@ -1,0 +1,54 @@
+[
+  {
+    "req": "REQ-0001",
+    "variation": "guided-first-run",
+    "ca_ids": [
+      "CA-001",
+      "CA-010"
+    ],
+    "rf_rn_ids": [
+      "RF-001"
+    ],
+    "png_path": "docs/design-system/prototipos/req-0001/req-0001-guided-first-run.png",
+    "stitch_screen_id": null,
+    "stitch_screen_name": null,
+    "status": "local-only",
+    "notes": "REQ-0001 §7.1 (Step 2 of 5 Data folder). Local HTML prototype rendered via Playwright (1440x900) using tokens from src/lib/theme/tokens.css (dark baseline). Stitch MCP download not attempted/used for this delivery due known 404/401 download issue; no Stitch artifact downloaded as evidence. Stitch project/design system reference: 17501169541575151351 / assets/canvas_node_node_8465174660404502126."
+  },
+  {
+    "req": "REQ-0001",
+    "variation": "workbench",
+    "ca_ids": [
+      "CA-003",
+      "CA-005",
+      "CA-006",
+      "CA-008"
+    ],
+    "rf_rn_ids": [
+      "RF-003",
+      "RF-005",
+      "RF-006",
+      "RF-007"
+    ],
+    "png_path": "docs/design-system/prototipos/req-0001/req-0001-workbench.png",
+    "stitch_screen_id": null,
+    "stitch_screen_name": null,
+    "status": "local-only",
+    "notes": "REQ-0001 §7.2 (Workbench). Local HTML prototype rendered via Playwright (1440x900) using tokens from src/lib/theme/tokens.css (dark baseline). Faithful to wireframe: workspace/environment selectors, collections, request params/headers/body, answer 200/148ms/1.2KB, activity trail clear/filter/copy. Stitch MCP download not attempted/used; no Stitch artifact downloaded as evidence. Stitch project/design system reference: 17501169541575151351 / assets/canvas_node_node_8465174660404502126."
+  },
+  {
+    "req": "REQ-0001",
+    "variation": "setup-summary",
+    "ca_ids": [
+      "CA-001"
+    ],
+    "rf_rn_ids": [
+      "RF-001"
+    ],
+    "png_path": "docs/design-system/prototipos/req-0001/req-0001-setup-summary.png",
+    "stitch_screen_id": null,
+    "stitch_screen_name": null,
+    "status": "local-only",
+    "notes": "REQ-0001 §7.3 (Review and create). Local HTML prototype rendered via Playwright (1440x900) using tokens from src/lib/theme/tokens.css (dark baseline). Faithful to wireframe: data folder, version control, addresses, workspace, environment summary and create action. Stitch MCP download not attempted/used; no Stitch artifact downloaded as evidence. Stitch project/design system reference: 17501169541575151351 / assets/canvas_node_node_8465174660404502126."
+  }
+]

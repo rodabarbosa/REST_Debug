@@ -4,7 +4,7 @@
 
 - REST Debug: cross-platform API client for REST, gRPC and SOAP/WSDL, inspired by Insomnia.
 - Target stack: Rust core, Tauri shell, Svelte + TypeScript UI. Prototypes are made in Google Stitch.
-- The repository is being rebuilt from a retired Qt/C++ prototype. The tracked `RESTFUL_Debug.pro`, `main.cpp`, `mainwindow.cpp`, `mainwindow.h` and `mainwindow.ui` files are absent from the working tree — do not restore them.
+- The repository uses Rust, Tauri and Svelte only: C++ and Qt are retired and MUST NOT be added, restored or reintroduced (including prototype files `RESTFUL_Debug.pro`, `main.cpp`, `mainwindow.cpp`, `mainwindow.h` and `mainwindow.ui`). The legacy files are already deleted on `feat/rest-client-mvp`; no build config, documentation or issue may instruct contributors to bring them back.
 
 ## Language
 

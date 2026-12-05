@@ -1,0 +1,30 @@
+// req-0001 · RF-009 — TypeScript configuration of the frontend.
+//
+// The base configuration comes from `@tsconfig/svelte`; this file adds the
+// browser libraries, the strictness flags and the list of the checked files.
+
+{
+  "extends": "@tsconfig/svelte/tsconfig.json",
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "moduleResolution": "bundler",
+    "types": ["node"],
+    "resolveJsonModule": true,
+    "allowJs": true,
+    "checkJs": true,
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "forceConsistentCasingInFileNames": true
+  },
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.svelte",
+    "vite.config.ts",
+    "playwright.config.ts",
+    "tests/**/*.ts"
+  ]
+}

@@ -1,0 +1,20 @@
+# req-0001 · RF-001..RF-009 — Pure domain crate: no dependency on the shell or on the UI.
+
+[package]
+name = "rest-debug-core"
+description = "Pure domain core of the REST Debug application."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+directories.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+toml.workspace = true
+url.workspace = true

@@ -1,0 +1,46 @@
+[
+  {
+    "req": "REQ-0004",
+    "variation": "variables-workbench",
+    "ca_ids": ["CA-033", "CA-023"],
+    "rf_rn_ids": ["RF-015", "RF-017", "RN-033", "RN-034"],
+    "png_path": "docs/design-system/prototipos/req-0002-0006/req-0004-variables-workbench.png",
+    "stitch_screen_id": null,
+    "stitch_screen_name": null,
+    "status": "local-only",
+    "notes": "Local HTML prototype rendered via Playwright (1440x900). Shows Collection Variables workbench tab easy to locate/change without dialog (CA-033), base_url same-name example resolved from active collection (RN-034/CA-023), separation from environment model, enabled variables and inline edit."
+  },
+  {
+    "req": "REQ-0004",
+    "variation": "disabled-missing-blocked",
+    "ca_ids": ["CA-021"],
+    "rf_rn_ids": ["RF-016", "RN-035"],
+    "png_path": "docs/design-system/prototipos/req-0002-0006/req-0004-disabled-missing-blocked.png",
+    "stitch_screen_id": null,
+    "stitch_screen_name": null,
+    "status": "local-only",
+    "notes": "Local HTML prototype rendered via Playwright (1440x900). Shows both CA-021 cases side-by-side: disabled variable reported as 'disabled' with 'Enable variable' action and request not sent; missing variable reported as 'missing' with 'Add variable' action and request not sent. Reports are visually distinct."
+  },
+  {
+    "req": "REQ-0004",
+    "variation": "persistence-resolution",
+    "ca_ids": ["CA-022", "CA-023"],
+    "rf_rn_ids": ["RF-015", "RF-016", "RF-017", "RN-034", "RN-037", "RN-038"],
+    "png_path": "docs/design-system/prototipos/req-0002-0006/req-0004-persistence-resolution.png",
+    "stitch_screen_id": null,
+    "stitch_screen_name": null,
+    "status": "local-only",
+    "notes": "Local HTML prototype rendered via Playwright (1440x900). Shows CA-022 restart persistence (all variables listed with values, BETA disabled, GAMMA enabled, no environment document changed) and CA-023 resolution from active collection only with activity trail containing collection value and no other source consulted."
+  },
+  {
+    "req": "REQ-0004",
+    "variation": "sensitive-variable",
+    "ca_ids": ["CA-032", "CA-033"],
+    "rf_rn_ids": ["RF-015", "RN-036"],
+    "png_path": "docs/design-system/prototipos/req-0002-0006/req-0004-sensitive-variable.png",
+    "stitch_screen_id": null,
+    "stitch_screen_name": null,
+    "status": "local-only",
+    "notes": "Local HTML prototype rendered via Playwright (1440x900). Shows sensitive variable masked in shared view (name+flag+empty value), local-value-missing state with fill guidance (RSK-19), local filled state conceptually, committed vs local file split (orders.toml empty value / orders.local.toml real value), and trail masked while transmitted real value."
+  }
+]
