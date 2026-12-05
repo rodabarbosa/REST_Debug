@@ -1,0 +1,65 @@
+name: SonarCloud
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  sonarcloud:
+    name: SonarCloud analysis
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Detect analyzable sources
+        id: sources
+        shell: bash
+        run: |
+          if find . -type f \( -name '*.rs' -o -name '*.ts' -o -name '*.svelte' -o -name '*.js' \) \
+            -not -path './.git/*' -not -path './node_modules/*' -not -path './target/*' -print -quit | grep -q .; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check SonarCloud token
+        id: token
+        shell: bash
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: |
+          if [ -n "$SONAR_TOKEN" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::SONAR_TOKEN is not configured; SonarCloud scan skipped."
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: SonarCloud scan
+        if: >-
+          steps.sources.outputs.present == 'true' &&
+          steps.token.outputs.present == 'true' &&
+          (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+        uses: SonarSource/sonarqube-scan-action@v5
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          args: >
+            -Dsonar.qualitygate.wait=true
+
+      - name: Skip notice
+        if: >-
+          steps.sources.outputs.present == 'false' ||
+          steps.token.outputs.present == 'false' ||
+          (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository)
+        run: echo "::notice::SonarCloud scan skipped; see the job conditions in sonarcloud.yml."
