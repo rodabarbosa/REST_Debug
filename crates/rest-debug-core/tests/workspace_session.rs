@@ -14,6 +14,7 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use rest_debug_core::collection::{save_collection_doc, CollectionDoc};
 use rest_debug_core::config::{self, Theme};
 use rest_debug_core::environment::{save_environment_doc, EnvVariableDoc, EnvironmentDoc};
+use rest_debug_core::error::WorkspaceAddError;
 use rest_debug_core::storage::{collection_file_path, environment_file_path};
 use rest_debug_core::workspace::{
     add_workspace_to_config, load_active_workspace, switch_workspace, EndpointDraft, GitConfig,
@@ -217,4 +218,42 @@ fn ca_014_rn_007_switching_never_exposes_sibling_documents() {
     assert!(!loaded_beta.collections.contains_key("col_alpha"));
     assert!(loaded_beta.environments.contains_key("dev"));
     assert!(!loaded_beta.environments.contains_key("prod"));
+}
+
+/// req-0002 · RF-022 · RN-027 · CA-017 — A git remote with embedded credentials
+/// is rejected by the direct add path before any folder or config file is
+/// written (the wizard path is covered separately).
+#[test]
+fn ca_017_rn_027_rejects_git_remote_with_embedded_credentials_before_write() {
+    let root = DataRoot::new();
+    let mut input = workspace_input("BadRemote", "bad");
+    input.git_config.remote_url = Some("https://user:pass@example.test/repo.git".to_owned());
+
+    let result = add_workspace_to_config(&root.path, input);
+    assert!(
+        matches!(
+            result,
+            Err(WorkspaceAddError::InvalidGitRemoteCredentials { .. })
+        ),
+        "the remote with embedded credentials is refused"
+    );
+
+    // req-0002 · RF-022 · RN-027 · CA-017 — The Displayed message must not
+    // leak the embedded credentials or the remote host.
+    let err = result.unwrap_err();
+    let display = format!("{}", err);
+    assert!(
+        !display.contains("user:pass@"),
+        "the error Display leaked credentials: {display}"
+    );
+    assert!(
+        !display.contains("example.test"),
+        "the error Display leaked the remote host: {display}"
+    );
+
+    assert!(!root.path.join("config.toml").exists());
+    assert!(
+        files_under(&root.path).is_empty(),
+        "no workspace folder or config file was written"
+    );
 }

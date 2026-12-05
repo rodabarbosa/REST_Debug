@@ -1,5 +1,7 @@
 //! req-0001 · RF-001 · RN-001 · RN-002 · RN-003 · RN-004 · RN-020 · CA-001 ·
 //! CA-010 — First-run wizard slice.
+//! req-0002 · RF-010 · RF-011 · RF-022 · RN-023 · RN-027 · CA-015 · CA-017 ·
+//! CA-029 — Setup re-entry and credential-safe git remotes.
 //!
 //! `validate` is pure: every bad input is refused before anything is written.
 //! `commit_wizard` creates the data root only when allowed, writes the config,
@@ -154,8 +156,9 @@ impl WizardState {
         Ok(())
     }
 
-    /// req-0001 · RN-002 · RN-004 · CA-010 — Refuses invalid input without
-    /// touching the filesystem. Returns the chosen root on success.
+    /// req-0001 · RN-002 · RN-004 · CA-010 · req-0002 · RF-022 · RN-027 ·
+    /// CA-017 — Refuses invalid input, including remotes with embedded
+    /// credentials, without touching the filesystem. Returns the root on success.
     pub fn validate(&self) -> Result<PathBuf, WizardError> {
         let typed_root = self.root_dir.trim();
         if typed_root.is_empty() {
@@ -187,7 +190,9 @@ impl WizardState {
         }
         if self.git_mode != GitWizardMode::Skip {
             let remote = self.git_remote_url.trim();
-            if !remote.is_empty() && !is_valid_git_remote(remote) {
+            if !remote.is_empty()
+                && (has_embedded_credentials(remote) || !is_valid_git_remote(remote))
+            {
                 return Err(WizardError::InvalidGitRemote {
                     remote: remote.to_owned(),
                 });
@@ -197,11 +202,67 @@ impl WizardState {
     }
 }
 
+/// req-0002 · RF-022 · RN-027 · CA-017 — Accepts HTTP(S), SSH scheme and
+/// SCP-style remotes (`user@host:path`). Anything else is refused before use.
 fn is_valid_git_remote(remote: &str) -> bool {
-    remote.starts_with("http://")
+    if remote.starts_with("http://")
         || remote.starts_with("https://")
         || remote.starts_with("ssh://")
-        || remote.starts_with("git@")
+    {
+        return true;
+    }
+    is_scp_style_remote(remote)
+}
+
+/// req-0002 · RF-022 · RN-027 · CA-017 — Accepts SCP-style remotes in the
+/// form `user@host:path` (no URL scheme). The colon must separate host and
+/// path after `@`, which distinguishes SCP syntax from local paths.
+fn is_scp_style_remote(remote: &str) -> bool {
+    if remote.is_empty() || remote.contains("://") || remote.chars().any(char::is_whitespace) {
+        return false;
+    }
+    let Some((user, host_path)) = remote.split_once('@') else {
+        return false;
+    };
+    if user.is_empty() || user.contains('/') || user.contains(':') {
+        // A ':' in the user part indicates password/token, not a valid SCP identity.
+        return false;
+    }
+    let Some((host, path)) = host_path.split_once(':') else {
+        return false;
+    };
+    !host.is_empty() && !host.contains('/') && !path.is_empty()
+}
+
+/// req-0002 · RF-022 · RN-027 · CA-017 — Returns true only when a remote
+/// carries an embedded password/token. Identity-only SSH userinfo (`user@`)
+/// is allowed for `ssh://` and SCP-style remotes; any userinfo in HTTP(S)
+/// remotes is refused.
+pub(crate) fn has_embedded_credentials(remote: &str) -> bool {
+    if let Some(rest) = remote
+        .strip_prefix("https://")
+        .or_else(|| remote.strip_prefix("http://"))
+    {
+        let authority = rest.split(['/', '?', '#']).next().unwrap_or(rest);
+        // Any userinfo in an HTTP(S) remote is a credential-leak risk.
+        return authority.contains('@');
+    }
+
+    if let Some(rest) = remote.strip_prefix("ssh://") {
+        let authority = rest.split(['/', '?', '#']).next().unwrap_or(rest);
+        return authority
+            .rsplit_once('@')
+            .is_some_and(|(userinfo, _)| userinfo.contains(':'));
+    }
+
+    // SCP-style: `user@host:path` (no scheme). Reject only password/token.
+    if remote.contains("://") || remote.chars().any(char::is_whitespace) {
+        return false;
+    }
+    let Some((userinfo, _host_path)) = remote.rsplit_once('@') else {
+        return false;
+    };
+    userinfo.contains(':')
 }
 
 /// req-0001 · RN-003 — Builds the version-control configuration. The git
@@ -234,9 +295,11 @@ pub fn configure_git(root_dir: &Path, state: &WizardState) -> Result<GitConfig, 
     if remote.is_empty() {
         return Ok(config);
     }
-    if !is_valid_git_remote(remote) {
+    if has_embedded_credentials(remote) || !is_valid_git_remote(remote) {
+        // req-0002 · RF-022 · RN-027 · CA-017 — Defense in depth: redact
+        // `remote` from the Displayed message.
         return Err(WizardError::InvalidGitRemote {
-            remote: remote.to_owned(),
+            remote: String::new(),
         });
     }
     let name = state.git_remote_name.trim();
@@ -290,6 +353,11 @@ fn map_save_error(error: crate::error::SaveDocError) -> WizardError {
 fn map_add_error(error: WorkspaceAddError) -> WizardError {
     match error {
         WorkspaceAddError::InvalidEndpointUrl { url } => WizardError::InvalidEndpointUrl { url },
+        // req-0002 · RF-022 · RN-027 · CA-017 — Never fall through to the
+        // Debug formatting of the inner error, which would leak credentials.
+        WorkspaceAddError::InvalidGitRemoteCredentials { .. } => WizardError::InvalidGitRemote {
+            remote: String::new(),
+        },
         WorkspaceAddError::Io(source) => WizardError::Io(source),
         WorkspaceAddError::SerializeToml(source) => WizardError::SerializeToml(source),
         WorkspaceAddError::DeserializeToml(source) => {

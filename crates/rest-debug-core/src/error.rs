@@ -133,7 +133,9 @@ pub enum WizardError {
     #[error("the endpoint address {url} is not an absolute http or https address")]
     InvalidEndpointUrl { url: String },
     /// The version-control remote is unusable.
-    #[error("the version-control remote {remote} is unusable")]
+    /// req-0002 · RF-022 · RN-027 · CA-017 — Display is redacted: never
+    /// interpolate `remote` so embedded credentials cannot leak.
+    #[error("the git remote URL contains embedded credentials or is invalid")]
     InvalidGitRemote { remote: String },
     /// A filesystem operation failed.
     #[error("the filesystem operation failed: {0}")]
@@ -161,6 +163,12 @@ pub enum WorkspaceAddError {
     /// An endpoint is not an absolute `http`/`https` address.
     #[error("the endpoint address {url} is not an absolute http or https address")]
     InvalidEndpointUrl { url: String },
+    /// req-0002 · RF-022 · RN-027 · CA-017 — A git remote carries embedded
+    /// credentials in its authority and must not be persisted.
+    /// req-0002 · RF-022 · RN-027 · CA-017 — Display is redacted: never
+    /// interpolate `url` so embedded credentials cannot leak.
+    #[error("the git remote URL must not contain embedded credentials")]
+    InvalidGitRemoteCredentials { url: String },
     /// A filesystem operation failed.
     #[error("the filesystem operation failed: {0}")]
     Io(#[from] std::io::Error),
@@ -301,6 +309,8 @@ impl CoreError for WorkspaceAddError {
             Self::DuplicateId { .. } => ErrorCode::DuplicateId,
             Self::DuplicatePath { .. } => ErrorCode::DuplicatePath,
             Self::InvalidEndpointUrl { .. } => ErrorCode::InvalidEndpointUrl,
+            // req-0002 · RF-022 · RN-027 · CA-017 — Reuse the existing remote kind.
+            Self::InvalidGitRemoteCredentials { .. } => ErrorCode::InvalidGitRemote,
             Self::Io(_) => ErrorCode::Io,
             Self::DeserializeToml(_) => ErrorCode::DeserializeToml,
             Self::SerializeToml(_) => ErrorCode::SerializeToml,

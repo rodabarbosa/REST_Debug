@@ -128,6 +128,16 @@ pub fn add_workspace_to_config(
             });
         }
     }
+    // req-0002 · RF-022 · RN-027 · CA-017 — A remote with embedded credentials
+    // would be persisted in `workspace.toml`; refuse it before any write. The
+    // wizard applies the same rule through `has_embedded_credentials`.
+    if let Some(remote) = input.git_config.remote_url.as_deref() {
+        if crate::wizard::has_embedded_credentials(remote) {
+            return Err(WorkspaceAddError::InvalidGitRemoteCredentials {
+                url: remote.to_owned(),
+            });
+        }
+    }
 
     let mut config = if config::config_file_path(root_dir).exists() {
         config::load_app_config(root_dir)?

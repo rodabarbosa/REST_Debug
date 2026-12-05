@@ -29,10 +29,10 @@ stale_after: "2027-03-02"
 domain:
   artifact_id: "quality-test-strategy"
   title_pt: "Estratégia de testes e critérios de aceite — REST Debug"
-  version: 1.0.0
+  version: 1.0.1
   author: "Rodrigo Araujo Barbosa"
   created: "02/12/2026"
-  updated: "02/12/2026"
+  updated: "05/12/2026"
   language: en
   language_note: "The repository AGENTS.md requires all project documentation in English; the documentation skill default (pt-BR) is overridden by the proximity rule (AGENTS.md, Section 5)."
   source_req: "req-0001-rest-client-mvp.md"
@@ -107,6 +107,7 @@ The following references were verified against the working tree; each is a real 
 | Domain unit | `crates/rest-debug-core/src/debug.rs:55` | Inline `#[cfg(test)]` module in the core crate |
 | Domain unit | `crates/rest-debug-core/src/error.rs:398` | Inline test module for the tagged error model |
 | Integration | `crates/rest-debug-core/tests/wizard_first_run.rs:93` | `CA-001` — first run creates the documented tree |
+| Integration | `crates/rest-debug-core/tests/setup_reentry.rs:88` | `CA-029` — wizard re-run/re-entry returns the stored binding without creating a second workspace or file |
 | Integration | `crates/rest-debug-core/tests/interpolation.rs:36` | `CA-005` — a missing placeholder stays literal and is reported |
 | Integration | `crates/rest-debug-core/tests/http_execution.rs:318` | `CA-012` — timeout reports an error and leaves no orphan task |
 | Integration | `crates/rest-debug-core/tests/collection_persistence.rs:189` | `CA-011` — saving one collection rewrites only its own file |

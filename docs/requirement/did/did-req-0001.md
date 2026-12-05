@@ -28,11 +28,11 @@ stale_after: "2027-03-02"
 domain:
   artifact_id: "did-req-0001"
   title_pt: "Data Dictionary — Persisted documents"
-  version: 1.3.2
+  version: 1.3.5
   skill_version: "documentation@2.0.1"
   author: "Rodrigo Araujo Barbosa"
   created: "02/12/2026"
-  updated: "04/12/2026"
+  updated: "05/12/2026"
   language: en
   language_note: "Repository AGENTS.md requires all project documentation in English; the documentation skill default (pt-BR) is overridden by the proximity rule (AGENTS.md, Section 5)."
 ---
@@ -262,6 +262,8 @@ The remaining divergences found in this alignment were documentation defects and
 | 04/12/2026 | Rodrigo Araujo Barbosa | 1.3.1 | Resolved C6/RN-004/RSK-18 for `workspace.toml` `git.remote_url`: embedded credentials MUST NOT be present; validation rejects at validation time before any write; users MUST use git credential helpers or SSH keys. Security best practice constraint, not a new product decision. No field definition changed. |
 | 04/12/2026 | Rodrigo Araujo Barbosa | 1.3.2 | Added `documentation_panel` UI preference to `workspace.toml` schema (`open: bool`, `width: u32`, serde defaults) for CONTRACT-0005/REQ-0005 panel-state persistence; recorded documentation source resolution (reuse existing `description` field, no new field). No existing field definition changed. |
 | 04/12/2026 | Rodrigo Araujo Barbosa | 1.3.2 | Added `workspace.toml` `selected_endpoint_id` (`Option<String>`) for REQ-0003 endpoint selection persistence/restore on reopen (save after each selection, not batch). Clarification recorded. |
+| 05/12/2026 | Rodrigo Araujo Barbosa | 1.3.3 | Wave 1 REQ-0002 sync: documented implementation evidence for credential-safe `git.remote_url` validation (core rejects embedded credentials before write; `WorkspaceAddError::InvalidGitRemoteCredentials` added, redacted; wizard re-run is idempotent / no duplicate workspace or repository). No persisted field shape changed. |
+| 05/12/2026 | Rodrigo Araujo Barbosa | 1.3.4 | T-204 decision (Option A): clarified `git.remote_url` valid formats — credential-free SSH/SCP allowed; embedded secrets (userinfo password/token, any http(s) userinfo) rejected. Aligns DID with contract-0002 v1.0.2 §3.2/CA-017. No field shape changed. |
 
 ### 8.2 Clarification Log
 
@@ -287,3 +289,5 @@ The remaining divergences found in this alignment were documentation defects and
 | 04/12/2026 | Is REQ-0005 documentation panel size/open state persisted? | Yes. Persisted in `workspace.toml` as UI preference `documentation_panel: { open: bool, width: u32 }` with serde defaults; restored on workspace reopen. | Resolved | User decision 04/12/2026 ("Persistido no workspace") | Sections 3, 7.1.2; CONTRACT-0005 `RF-018`/`RN-040` |
 | 04/12/2026 | Can pending REQ-0005 product/architecture documentation resolutions be applied? | Yes. User confirmed "sim" to proceeding with pending documentation resolutions. | Resolved | User approval 04/12/2026 | CONTRACT-0005 readiness gate promoted to PASS; this DID updated with resolved schema decisions |
 | 04/12/2026 | Which endpoint is selected when the workbench reopens? | Persisted in `workspace.toml` as `selected_endpoint_id` (`Option<String>`); restored on reopen. Save occurs after each endpoint selection (not batch). | Resolved | REQ-0003 contract / user decision 04/12/2026 | Sections 3, 7.1.2, 8.1; `req-0003 · RF-012 · RN-031 · CA-018` |
+| 05/12/2026 | Was the REQ-0002 remote_url credential constraint implemented in code? | Yes. Core validation rejects embedded credentials before any write: `wizard::has_embedded_credentials()` + `WizardState::validate()`/`configure_git()` (redacted `InvalidGitRemote`), and `workspace::add_workspace_to_config()` returns `WorkspaceAddError::InvalidGitRemoteCredentials` (redacted display). `commit_wizard()` remains idempotent on re-run (returns existing config; no duplicate workspace/repository). | Resolved | Wave 1 REQ-0002 implementation (T-106) | Section 3 `git.remote_url` rule confirmed by implementation; no schema change |
+| 05/12/2026 | T-204: CA-017 (http/https-only literal) conflicts with §3.2 (SSH keys allowed) and implementation accepts SSH prefixes but rejects SCP `git@host:path` as false positive. Which remote formats are valid? | **Option A (contract decision):** credential-free SSH remotes are valid (`ssh://host/path`, `ssh://user@host/path`, SCP `user@host:path` where user is SSH login identity). Rejected: any embedded secret (`user:secret@`/token in userinfo; any `http(s)://` userinfo) and malformed/unsupported remotes. The security property is "no secret persisted in versioned `workspace.toml`". Implementation follow-up needed in `wizard.rs` (`has_embedded_credentials` false positive on SCP/ssh user@). | Resolved | T-204 architecture decision (contract-0002 v1.0.2) | Section 3 `git.remote_url` interpretation clarified; no field shape change |

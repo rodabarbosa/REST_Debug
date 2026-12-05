@@ -9,11 +9,11 @@ stale_after: "2027-03-02"
 domain:
   artifact_id: "docs-index"
   title_pt: "Documentation index — REST Debug"
-  version: 1.7.0
+  version: 1.8.0
   skill_version: "documentation@2.0.1"
   author: "Rodrigo Araujo Barbosa"
   created: "02/12/2026"
-  updated: "04/12/2026"
+  updated: "05/12/2026"
   language: en
 ---
 
@@ -83,7 +83,7 @@ These five business requirements detail the capabilities requested on 03/12/2026
 | [SPEC REQ-0004 — Collection variables](./requirement/spec/req-0004-collection-variables.spec) | Technical specification for REQ-0004 (`RF-015`..`RF-017`, `RN-033`..`RN-038`, `CA-021`..`CA-023`) |
 | [SPEC REQ-0005 — Workbench and documentation side panel](./requirement/spec/req-0005-workbench-documentation-sidepanel.spec) | Technical specification for REQ-0005 (`RF-018`..`RF-019`, `RN-039`..`RN-043`, `RN-052`, `CA-024`..`CA-025`) |
 | [SPEC REQ-0006 — Saved response examples](./requirement/spec/req-0006-saved-response-examples.spec) | Technical specification for REQ-0006 (`RF-020`..`RF-021`, `RN-044`..`RN-048`, `RN-050`, `RN-051`, `CA-026`..`CA-028`, `CA-034`..`CA-035`) |
-| [CONTRACT-0002 — Workspace and collection setup](./requirement/contract/contract-0002-workspace-collection-setup.md) | Executable contract for REQ-0002; readiness gate FAIL (pending remote URL credential-handling decision C6/RN-004/RSK-18 and REQ-0001 D3 impact confirmation) |
+| [CONTRACT-0002 — Workspace and collection setup](./requirement/contract/contract-0002-workspace-collection-setup.md) | Executable contract for REQ-0002; readiness gate PASS (v1.0.2, T-204 SSH/SCP credential-free remote clarification recorded) |
 | [CONTRACT-0003 — Collection navigator and endpoints](./requirement/contract/contract-0003-collection-navigator-endpoints.md) | Executable contract for REQ-0003; readiness gate FAIL (pending D3 impact, reopen-selection decision and endpoint/base-address terminology confirmation) |
 | [CONTRACT-0004 — Collection variables](./requirement/contract/contract-0004-collection-variables.md) | Executable contract for REQ-0004; readiness gate FAIL (pending D3 cross-req revision, persisted field/local-shape and schema compatibility decisions) |
 | [CONTRACT-0005 — Workbench and documentation side panel](./requirement/contract/contract-0005-workbench-documentation-sidepanel.md) | Executable contract for REQ-0005; readiness gate FAIL (pending source/storage and panel-state decisions) |
@@ -133,3 +133,4 @@ The set covers the first usable version of the client: guided first run, workspa
 | 03/12/2026 | Rodrigo Araujo Barbosa | 1.5.0 | Indexed REQ-0002 to REQ-0006 |
 | 03/12/2026 | Rodrigo Araujo Barbosa | 1.6.0 | Review corrections applied to REQ-0002 to REQ-0006; decisions on endpoints and base address, documentation panel, collection variables, sensitive values and repository address recorded |
 | 04/12/2026 | Rodrigo Araujo Barbosa | 1.7.0 | Indexed specs REQ-0002..REQ-0006 and added executable contracts CONTRACT-0005 and CONTRACT-0006 (CONTRACT-0002..0004 listed as pending); README index synchronized. |
+| 05/12/2026 | Rodrigo Araujo Barbosa | 1.8.0 | Updated CONTRACT-0002 index status to PASS (v1.0.2, T-204 SSH/SCP credential-free remote clarification); Wave 1 REQ-0002 doc sync reflected. |

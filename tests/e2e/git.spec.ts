@@ -95,4 +95,16 @@ test.describe("wave 4 — git", () => {
     await page.evaluate(() => (window as GatedWindow).__releaseGit?.());
     await expect(page.getByTestId("git-result")).toContainText("commit-created");
   });
+
+  // req-0002 · RF-011 · RN-026 · CA-031 (T-206) — without version control configured, the UI shows
+  // version-control-unavailable (no false clean state) and remains responsive.
+  test("git unavailable shows version-control-unavailable and UI remains responsive", async ({ page }) => {
+    await page.goto("/");
+    // No wizard — rootDir is null, so git is unavailable.
+    await expect(page.getByTestId("persistence-state")).toHaveAttribute("data-state", "version-control-unavailable");
+
+    // The UI is still responsive (can type and interact).
+    await page.getByTestId("git-commit-message").fill("still works");
+    await expect(page.getByTestId("git-commit-message")).toHaveValue("still works");
+  });
 });

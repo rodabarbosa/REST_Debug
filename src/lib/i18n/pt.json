@@ -1,6 +1,12 @@
 {
   "app.title": "REST Debug",
   "app.subtitle": "Explore, teste e depure suas APIs",
+  "header.workspace": "Workspace ativo",
+  "persistence.label": "Persistência",
+  "persistence.unsaved_changes": "Alterações não salvas",
+  "persistence.saved_not_committed": "Salvo, não confirmado",
+  "persistence.committed": "Confirmado",
+  "persistence.version_control_unavailable": "Controle de versão indisponível",
   "nav.workspaces": "Espaços de trabalho",
   "nav.collections": "Coleções",
   "nav.environments": "Ambientes",

@@ -1,6 +1,7 @@
 <!-- req-0001 · RF-001..RF-009 · CA-001..CA-014 — Application shell.
      The shell owns no business rule: it composes the feature components and
-     binds them to the single store. Every label comes from the active catalog. -->
+     binds them to the single store. Every label comes from the active catalog.
+     req-0002 · RF-010 · CA-015 — the header is extracted into WorkbenchHeader. -->
 <script lang="ts">
   import { onMount } from "svelte";
   import { applyDocumentLocale, createTranslator, translateError } from "./lib/i18n";
@@ -10,8 +11,8 @@
   import GitPanel from "./lib/components/GitPanel.svelte";
   import RequestEditor from "./lib/components/RequestEditor.svelte";
   import ResponseViewer from "./lib/components/ResponseViewer.svelte";
-  import ThemeSwitcher from "./lib/components/ThemeSwitcher.svelte";
   import Wizard from "./lib/components/Wizard.svelte";
+  import WorkbenchHeader from "./lib/components/WorkbenchHeader.svelte";
   import WorkspaceSwitcher from "./lib/components/WorkspaceSwitcher.svelte";
 
   let activeNav = $state("workspaces");
@@ -42,19 +43,15 @@
 </script>
 
 <main class="shell">
-  <header class="shell__header">
-    <div class="shell__identity">
-      <h1 class="shell__title">{t("app.title")}</h1>
-      <p class="shell__subtitle" data-testid="app-subtitle">{t("app.subtitle")}</p>
-    </div>
-
-    <ThemeSwitcher
-      {t}
-      theme={appStore.theme}
-      busy={appStore.busy}
-      onThemeChange={(theme) => void appStore.setTheme(theme)}
-    />
-  </header>
+  <WorkbenchHeader
+    {t}
+    theme={appStore.theme}
+    busy={appStore.busy}
+    activeWorkspace={appStore.activeWorkspace}
+    gitStatus={appStore.gitStatus}
+    persistenceState={appStore.persistenceState}
+    onThemeChange={(theme) => void appStore.setTheme(theme)}
+  />
 
   <nav class="shell__nav" aria-label={t("common.name")}>
     {#each navItems as item (item.id)}
@@ -122,31 +119,6 @@
     color: var(--color-text);
   }
 
-  .shell__header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: var(--space-4);
-  }
-
-  .shell__identity {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-1);
-  }
-
-  .shell__title {
-    margin: 0;
-    font-size: var(--font-size-2xl);
-    font-weight: var(--font-weight-bold);
-    color: var(--color-text);
-  }
-
-  .shell__subtitle {
-    margin: 0;
-    color: var(--color-text-muted);
-  }
-
   .shell__nav {
     display: flex;
     flex-wrap: wrap;
@@ -195,7 +167,6 @@
     color: var(--color-text);
   }
 
-  .shell__header,
   .shell__nav,
   .shell__error {
     flex-shrink: 0;

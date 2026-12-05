@@ -24,6 +24,13 @@ import { redactTrail } from "../trail-redaction";
 import { detectLocale, type Locale } from "../i18n";
 import { loadStoredTheme, type Theme } from "../theme/theme";
 
+/** req-0002 · RF-011 · RN-026 · CA-030 · RSK-07 — Observable persistence state shown in the workbench header. */
+export type PersistenceState =
+  | "unsaved-changes"
+  | "saved-not-committed"
+  | "committed"
+  | "version-control-unavailable";
+
 /** State and commands of the workbench. */
 export class AppStore {
   bootstrap = $state<BootstrapState>({ first_run: true, data_root: null });
@@ -41,8 +48,44 @@ export class AppStore {
   theme = $state<Theme>(loadStoredTheme());
   locale = $state<Locale>(detectLocale());
   gitStatus = $state<GitStatusSummary | null>(null);
+  /** True when the last git-status read failed; the indicator must never show a false clean state. */
+  gitStatusError = $state(false);
   gitOutput = $state<GitCommandOutput | null>(null);
   secrets = $state<string[]>([]);
+  /** True when a collection was edited locally and not yet saved. */
+  collectionsDirty = $state(false);
+
+  /**
+   * req-0002 · RF-011 · RN-026 · CA-030 · RSK-07 — Derived persistence state.
+   * Priority: unreadable/missing git → unavailable; dirty → unsaved; changed files → saved-not-committed; clean repo → committed.
+   */
+  persistenceState = $derived.by((): PersistenceState => {
+    if (this.gitStatusError || this.gitStatus === null || !this.gitStatus.is_repo) {
+      return "version-control-unavailable";
+    }
+
+    if (this.collectionsDirty) {
+      return "unsaved-changes";
+    }
+
+    if (this.gitStatus.files.length > 0) {
+      return "saved-not-committed";
+    }
+
+    return "committed";
+  });
+
+  /** Reads git status without throwing so an unreadable repo never produces a false clean state. */
+  private async readGitStatus(): Promise<void> {
+    try {
+      this.gitStatus = await adapter.gitStatus();
+      this.gitStatusError = false;
+    } catch {
+      // req-0002 · RN-026 · RSK-07 — unreadable git state must surface as unavailable, never as clean.
+      this.gitStatus = null;
+      this.gitStatusError = true;
+    }
+  }
 
   /** Reads every document from the adapter, tolerating the first run. */
   private async loadAll(): Promise<void> {
@@ -59,12 +102,13 @@ export class AppStore {
     this.collections = await adapter.listCollections();
     this.environments = await adapter.listEnvironments();
     this.events = redactTrail(await adapter.getDebugEvents());
-    this.gitStatus = await adapter.gitStatus();
+    await this.readGitStatus();
     this.secrets = this.environments.flatMap((entry) =>
       Object.values(entry.doc.variables)
         .filter((variable) => variable.sensitive)
         .map((variable) => variable.value),
     );
+    this.collectionsDirty = false;
   }
 
   /** Runs one command and records its tagged error instead of throwing. */
@@ -150,7 +194,7 @@ export class AppStore {
   /** Refreshes the version-control status. */
   async refreshGit(): Promise<void> {
     await this.run(async () => {
-      this.gitStatus = await adapter.gitStatus();
+      await this.readGitStatus();
     });
   }
 
@@ -158,7 +202,7 @@ export class AppStore {
   async gitCommit(message: string): Promise<void> {
     await this.run(async () => {
       this.gitOutput = await adapter.gitCommit(message);
-      await this.refreshGit();
+      await this.readGitStatus();
     });
   }
 
@@ -166,7 +210,7 @@ export class AppStore {
   async gitPull(remote: string | null, branch: string | null): Promise<void> {
     await this.run(async () => {
       this.gitOutput = await adapter.gitPull(remote, branch);
-      await this.refreshGit();
+      await this.readGitStatus();
     });
   }
 
@@ -174,8 +218,18 @@ export class AppStore {
   async gitPush(remote: string | null, branch: string | null, setUpstream: boolean): Promise<void> {
     await this.run(async () => {
       this.gitOutput = await adapter.gitPush(remote, branch, setUpstream);
-      await this.refreshGit();
+      await this.readGitStatus();
     });
+  }
+
+  /** Marks collections as edited locally but not yet saved. */
+  markCollectionsDirty(): void {
+    this.collectionsDirty = true;
+  }
+
+  /** Marks collections as saved (persisted) so the indicator can move past unsaved changes. */
+  markCollectionsSaved(): void {
+    this.collectionsDirty = false;
   }
 
   /** Persists and applies a new appearance. */
