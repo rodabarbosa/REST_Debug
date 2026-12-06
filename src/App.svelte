@@ -90,6 +90,7 @@
       error={appStore.error}
       onRun={(input) => void appStore.runWizard(input)}
       onSkip={() => appStore.dismissWizard()}
+      onPickDirectory={() => appStore.pickDirectory()}
     />
   {/if}
 

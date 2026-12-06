@@ -17,6 +17,9 @@ export default defineConfig({
     host: "127.0.0.1",
     port: DEV_PORT,
     strictPort: true,
+    headers: {
+      "Cache-Control": "no-store",
+    },
     watch: {
       ignored: ["**/src-tauri/**"],
     },

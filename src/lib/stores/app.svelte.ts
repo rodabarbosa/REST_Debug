@@ -130,6 +130,16 @@ export class AppStore {
     await this.run(() => this.loadAll());
   }
 
+  /** Opens the operating-system directory picker. */
+  async pickDirectory(): Promise<string | null> {
+    try {
+      return await adapter.pickDirectory();
+    } catch (error) {
+      this.error = toAppError(error);
+      return null;
+    }
+  }
+
   /** Completes the guided first run and reloads the workbench. */
   async runWizard(input: WizardInput): Promise<void> {
     await this.run(async () => {

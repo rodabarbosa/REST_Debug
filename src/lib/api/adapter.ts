@@ -251,6 +251,7 @@ export interface GitCommandOutput {
 export interface RestDebugAdapter {
   getBootstrapState(): Promise<BootstrapState>;
   runWizard(input: WizardInput): Promise<AppConfig>;
+  pickDirectory(): Promise<string | null>;
   listWorkspaces(): Promise<WorkspaceRef[]>;
   addWorkspace(input: NewWorkspaceInput): Promise<WorkspaceRef>;
   loadActiveWorkspace(): Promise<LoadedWorkspace>;

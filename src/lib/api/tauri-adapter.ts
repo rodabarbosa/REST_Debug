@@ -4,6 +4,7 @@
 // imports this module: they all go through the interface in `index.ts`.
 
 import { invoke } from "@tauri-apps/api/core";
+import { open } from "@tauri-apps/plugin-dialog";
 import { toAppError, type RestDebugAdapter } from "./adapter";
 import type {
   AppConfig,
@@ -37,6 +38,14 @@ export const tauriAdapter: RestDebugAdapter = {
 
   runWizard: (input: WizardInput): Promise<AppConfig> =>
     command("run_wizard", { input }),
+
+  pickDirectory: async (): Promise<string | null> => {
+    const selected = await open({ directory: true, multiple: false });
+    if (typeof selected === "string") {
+      return selected;
+    }
+    return null;
+  },
 
   listWorkspaces: (): Promise<WorkspaceRef[]> => command("list_workspaces"),
 

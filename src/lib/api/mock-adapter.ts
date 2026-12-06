@@ -191,6 +191,10 @@ export const mockAdapter: RestDebugAdapter = {
     return { first_run: state.rootDir === null, data_root: state.rootDir };
   },
 
+  async pickDirectory(): Promise<string | null> {
+    return null;
+  },
+
   async runWizard(input: WizardInput): Promise<AppConfig> {
     if (input.root_dir.trim().length === 0) {
       reject("empty_root_dir", "the data folder path is empty");

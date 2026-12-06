@@ -89,7 +89,24 @@ These five business requirements detail the capabilities requested on 03/12/2026
 | [CONTRACT-0005 — Workbench and documentation side panel](./requirement/contract/contract-0005-workbench-documentation-sidepanel.md) | Executable contract for REQ-0005; readiness gate FAIL (pending source/storage and panel-state decisions) |
 | [CONTRACT-0006 — Saved response examples](./requirement/contract/contract-0006-saved-response-examples.md) | Executable contract for REQ-0006; readiness gate FAIL (pending field names/defaults, max body size, schema/compatibility, snapshot display, confirmation behavior) |
 
-## 5. Reading order
+## 5. Prototypes (REQ-0001 to REQ-0006)
+
+Prototype images are stored under `docs/design-system/prototipos/` and are embedded in the requirement documents.
+
+### REQ-0001
+- [Guided first run](./design-system/prototipos/req-0001/req-0001-guided-first-run.png)
+- [Workbench](./design-system/prototipos/req-0001/req-0001-workbench.png)
+- [Setup summary](./design-system/prototipos/req-0001/req-0001-setup-summary.png)
+
+### REQ-0002 to REQ-0006
+- Manifest: [manifest.json](./design-system/prototipos/req-0002-0006/manifest.json)
+- REQ-0002: [Step 1](./design-system/prototipos/req-0002-0006/req-0002-step1-storage-directory.png), [Step 2 existing](./design-system/prototipos/req-0002-0006/req-0002-step2-git-setup-existing-repo.png), [Step 2 new](./design-system/prototipos/req-0002-0006/req-0002-step2-git-setup-create-new-repo.png), [Step 2 invalid remote](./design-system/prototipos/req-0002-0006/req-0002-step2-git-setup-invalid-remote.png), [Step 3](./design-system/prototipos/req-0002-0006/req-0002-step3-endpoints.png), [Step 4](./design-system/prototipos/req-0002-0006/req-0002-step4-workspace-details.png), [Step 5](./design-system/prototipos/req-0002-0006/req-0002-step5-review-and-create.png), [RF-011 states](./design-system/prototipos/req-0002-0006/req-0002-rf011-persistence-indicator-states.png)
+- REQ-0003: [Selected endpoint](./design-system/prototipos/req-0002-0006/req-0003-navigator-selected-endpoint.png), [Add request/endpoint](./design-system/prototipos/req-0002-0006/req-0003-add-request-endpoint.png), [Invalid endpoint](./design-system/prototipos/req-0002-0006/req-0003-invalid-endpoint.png), [Empty navigator](./design-system/prototipos/req-0002-0006/req-0003-empty-navigator.png)
+- REQ-0004: [Variables workbench](./design-system/prototipos/req-0002-0006/req-0004-variables-workbench.png), [Disabled/missing](./design-system/prototipos/req-0002-0006/req-0004-disabled-missing-blocked.png), [Persistence/resolution](./design-system/prototipos/req-0002-0006/req-0004-persistence-resolution.png), [Sensitive](./design-system/prototipos/req-0002-0006/req-0004-sensitive-variable.png)
+- REQ-0005: [Workbench simultaneous](./design-system/prototipos/req-0002-0006/req-0005-workbench-simultaneous.png), [Doc panel selection](./design-system/prototipos/req-0002-0006/req-0005-doc-panel-selection.png), [Narrow overlay](./design-system/prototipos/req-0002-0006/req-0005-narrow-overlay.png)
+- REQ-0006: [Save example](./design-system/prototipos/req-0002-0006/req-0006-save-example.png), [Examples list/view](./design-system/prototipos/req-0002-0006/req-0006-examples-list-view.png), [Masking/confirmation](./design-system/prototipos/req-0002-0006/req-0006-masking-confirmation.png), [Body notices](./design-system/prototipos/req-0002-0006/req-0006-body-notices.png)
+
+## 6. Reading order
 
 1. [Project README](../README.md) — the repository entry point: product vision, prerequisites and the eight verification commands.
 2. [Constitution](./constituicao.md) and [architecture](./architecture-tech-stack.md) — the constraints every change must respect.
@@ -106,11 +123,11 @@ These five business requirements detail the capabilities requested on 03/12/2026
 13. [REQ-0005](./requirement/req-0005-workbench-documentation-sidepanel.md) — the simultaneous workbench regions and the documentation side panel.
 14. [REQ-0006](./requirement/req-0006-saved-response-examples.md) — saving obtained responses as named examples, not as history.
 
-## 6. Scope of this set
+## 7. Scope of this set
 
 The set covers the first usable version of the client: guided first run, workspaces, collections and requests, environments and variables, variable substitution, request execution, the activity trail, the version-control bridge, and appearance plus localization. REQ-0002 to REQ-0006 detail the workbench extensions requested on 03/12/2026: the visible workspace and version-control state, the collection navigator with endpoint selection and creation, per-collection variables with individual switches, simultaneous address/request/response regions, a documentation side panel, and user-curated saved response examples. These five requirements refine the REQ-0001 baseline without weakening it. Collection variables are the only place of variables of the application (decision of 03/12/2026); environments stop defining variables and REQ-0001 will be revised. gRPC, SOAP/WSDL, OpenAPI and WSDL import, request history, cookie jar, authentication helpers, the request builder from schema, and the packaging and release pipeline are explicitly out of scope; request history remains excluded despite the addition of saved examples.
 
-## 7. Conventions
+## 8. Conventions
 
 * All project documentation is written in English, as required by the repository governance rules.
 * Traceability uses the `·` separator and the identifier only, for example `req-0001 · RF-005`.
