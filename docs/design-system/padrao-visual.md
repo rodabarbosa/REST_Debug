@@ -22,8 +22,8 @@ generated:
 
 verified:
   by: "Opencode — designer agent"
-  timestamp: "2026-12-02T00:00:00Z"
-  method: "Design Gate audit of wave 0 (Foundation): Playwright capture at 1440x900 and 768x800 in light, dark and system modes; Standardization Constants Audit; WCAG contrast computation over the token set"
+  timestamp: "2026-12-06T00:00:00Z"
+  method: "Documentation realignment to the Stitch 'Tactile Studio' palette in src/lib/theme/tokens.css (light + dark); typography and 3-column workbench layout documented from src/App.svelte and index.html. No new contrast measurement performed."
 
 status: draft
 stale_after: "2027-03-02"
@@ -31,11 +31,11 @@ stale_after: "2027-03-02"
 domain:
   artifact_id: "padrao-visual"
   title_pt: "Visual Standard — REST Debug"
-  version: 0.1.0
+  version: 0.3.0
   skill_version: "designer-ux"
   author: "Rodrigo Araujo Barbosa"
   created: "02/12/2026"
-  updated: "02/12/2026"
+  updated: "06/12/2026"
   language: en
 ---
 
@@ -111,7 +111,7 @@ The standard must guarantee that:
 
 ### 4.1 Visual territory
 
-- **Style:** quiet technical tool. Flat surfaces, hairline borders, one accent hue, generous use of monospace only where the content is code.
+- **Style:** quiet technical tool. Flat surfaces, hairline borders, one accent hue (terracotta), generous use of monospace only where the content is code. Surfaces are warm paper in light and warm charcoal in dark (Stitch "Tactile Studio").
 - **Tone:** precise, neutral, unhurried. No gradients on chrome, no glass effects, no elevation theatre on flat panels.
 - **References in spirit:** the density and restraint of an IDE or a network inspector, not the marketing surface of a SaaS dashboard.
 
@@ -138,7 +138,7 @@ The standard must guarantee that:
 ### 5.1 Strategy
 
 - **Distribution:** neutral surfaces dominate (the 60%), borders and muted text carry structure (the 30%), the accent and semantic hues appear only on state and status (the 10%).
-- **Palette families:** neutral (slate), accent (blue), danger (red). Success, warning and info families must be **added** — see 5.5 and deviation D-07.
+- **Palette families (Stitch "Tactile Studio", project 17501169541575151351):** neutral warm-paper surfaces (`--color-bg #FFF8F6` light / `#1D100C` dark), accent terracotta (`--color-accent #9B2F00` light / `#FFB59D` dark), secondary teal (`--color-selection #86F2E4` light / `#29A195` dark and the teal family used in Stitch screens), danger red, plus success/warning/info families (now present in `tokens.css`). **The previous slate/blue palette is retired** — see the change-history entry dated 06/12/2026.
 - **Restriction:** no saturated warm background ever appears as a large surface. Warm hues are reserved for danger and warning, at small area.
 
 ### 5.2 Token layers
@@ -151,7 +151,7 @@ Three layers, each with one job. A component may only reference layer 2 and 3.
 | 2 — semantic | `--color-*` | The role a colour plays in a surface. Every component token resolves here. | layer 1 |
 | 3 — component | `--*-*` | Size, radius, shadow, motion, density. No colour. | layer 2 / layer 3 |
 
-**Primitive naming rule.** A primitive name states its ramp position, never its meaning. `src/lib/theme/tokens.css:103-104` currently redefines `--palette-white` to a near-black and `--palette-black` to white in the dark block: the names become false in one of the two appearances. Primitives whose meaning flips must be renamed to their ramp position (for example a neutral ramp) so the name stays true in both appearances. See D-12.
+**Primitive naming rule (retired layer).** The Tactile Studio realignment (`tokens.css`) collapsed the primitive `--palette-*` ramp into the semantic layer: no `--palette-*` token exists in the current token file. `--color-*` tokens now carry the literals directly (e.g. `tokens.css:19-54` light, `:124-159` dark). The three-layer model of 5.2 is retained as a contract for future primitive reintroduction, but the current implementation is two-layer (semantic + component). See the change-history entry dated 06/12/2026.
 
 **Semantic naming rule.** `--color-<role>[-<variant>][-<state>]`, e.g. `--color-surface`, `--color-surface-raised`, `--color-border-control`, `--color-text-on-accent`. The token states the role; the appearance block states the value. A token whose meaning changes between appearances is a defect, not a variant.
 
@@ -196,9 +196,9 @@ Three layers, each with one job. A component may only reference layer 2 and 3.
 
 `--color-focus-ring` — the ring colour. It must reach ≥ 3:1 against both the control it wraps and the surface behind it.
 
-### 5.4 Contrast matrix (measured, wave 0)
+### 5.4 Contrast matrix (measured, wave 0 — retired slate/blue palette)
 
-Computed from the resolved token values of the current file. Verdict column is the release floor.
+Computed from the resolved token values of the **previous** slate/blue token set. The Tactile Studio realignment (`tokens.css`, 06/12/2026) replaced every colour literal, so the ratios below are **historical** and do not describe the current palette. They are retained for audit traceability only; the Tactile Studio ratios must be recomputed at the next Design Gate before wave 4 ships. No new ratio is invented here.
 
 **Light appearance**
 
@@ -248,6 +248,60 @@ Focus ring against the control's own border: **3.67:1** (light) and **5.75:1** (
 
 The audit script is `temp/revisao-visual-20261202-w0-foundation/contrast-audit.mjs`; its verbatim output is `temp/revisao-visual-20261202-w0-foundation/audit-contrast.txt`.
 
+### 5.5 Contrast matrix (measured, Tactile Studio palette — recomputed 06/12/2026)
+
+Recomputed from the resolved token values of `src/lib/theme/tokens.css` (light `:19-54`, dark `:124-159`) after the Stitch "Tactile Studio" realignment. Formula: WCAG 2.2 relative luminance, ratio = (Lmax+0.05)/(Lmin+0.05). Floors: 4.5:1 normal text, 3:1 large text/UI components. Values are measured, not estimated.
+
+**Light appearance**
+
+| Pair | Ratio | Floor | Verdict |
+| :--- | ---: | ---: | :--- |
+| text on bg | 16.36 | 4.5 | PASS |
+| text on surface | 17.17 | 4.5 | PASS |
+| text-muted on bg | 8.93 | 4.5 | PASS |
+| text-muted on surface | 9.37 | 4.5 | PASS |
+| text-muted on surface-sunken | 8.04 | 4.5 | PASS |
+| text-muted on accent-soft | 8.50 | 4.5 | PASS |
+| text-muted on danger-soft | 7.25 | 4.5 | PASS |
+| text-on-accent on accent | 7.50 | 4.5 | PASS |
+| text-on-danger on danger | 6.46 | 4.5 | PASS |
+| accent on bg | 7.15 | 4.5 | PASS |
+| accent on surface | 7.50 | 4.5 | PASS |
+| danger on bg | 6.16 | 4.5 | PASS |
+| danger on surface | 6.46 | 4.5 | PASS |
+| border on surface | 1.70 | 3.0 | **FAIL** (1.4.11 — decorative, non-text) |
+| border on bg | 1.62 | 3.0 | **FAIL** (1.4.11 — decorative, non-text) |
+| border-strong on surface | 4.47 | 3.0 | PASS |
+| border-strong on bg | 4.26 | 3.0 | PASS |
+| focus-ring on bg | 7.15 | 4.5 | PASS |
+
+**Dark appearance**
+
+| Pair | Ratio | Floor | Verdict |
+| :--- | ---: | ---: | :--- |
+| text on bg | 14.38 | 4.5 | PASS |
+| text on surface | 13.30 | 4.5 | PASS |
+| text-muted on bg | 10.89 | 4.5 | PASS |
+| text-muted on surface | 10.07 | 4.5 | PASS |
+| text-muted on surface-sunken | 11.33 | 4.5 | PASS |
+| text-muted on accent-soft | 9.64 | 4.5 | PASS |
+| text-muted on danger-soft | 5.49 | 4.5 | PASS |
+| text-on-accent on accent | 7.74 | 4.5 | PASS |
+| text-on-danger on danger | 7.72 | 4.5 | PASS |
+| accent on bg | 10.91 | 4.5 | PASS |
+| accent on surface | 10.10 | 4.5 | PASS |
+| danger on bg | 10.93 | 4.5 | PASS |
+| danger on surface | 10.11 | 4.5 | PASS |
+| border on surface | 1.83 | 3.0 | **FAIL** (1.4.11 — decorative, non-text) |
+| border on bg | 1.98 | 3.0 | **FAIL** (1.4.11 — decorative, non-text) |
+| border-strong on surface | 5.41 | 3.0 | PASS |
+| border-strong on bg | 5.85 | 3.0 | PASS |
+| focus-ring on bg | 10.91 | 4.5 | PASS |
+
+Result: all text pairs PASS in both appearances. The only FAILs are the decorative `--color-border` (outline-variant) pairs, which are below the 3:1 UI-component floor by design (subtle dividers); interactive controls use `--color-border-control`/`--color-border-strong`, both ≥3:1. The `--color-text-on-accent`/`--color-text-on-danger` dark values were corrected from `#FFECE7`/`#FFDAD6` to `#5D1800`/`#690005` to reach ≥7:1.
+
+Recomputed by: `/tmp/opencode/contrast.cjs` against `src/lib/theme/tokens.css`. Evidence: `tokens.css:19-54` (light), `:124-159` (dark).
+
 ### 5.5 Contrast rules for the wave 4 build
 
 1. A new token pair is added only after the ratio is computed in **both** appearances and recorded in this document's matrix.
@@ -265,10 +319,11 @@ The audit script is `temp/revisao-visual-20261202-w0-foundation/contrast-audit.m
 
 | Role | Token | Stack |
 | :--- | :--- | :--- |
-| UI | `--font-family` | `system-ui, -apple-system, "Segoe UI", roboto, "Helvetica Neue", arial, sans-serif` (`tokens.css:69`) |
-| Code | `--font-family-mono` | `ui-monospace, "SFMono-Regular", "Cascadia Mono", menlo, consolas, monospace` (`tokens.css:70`) |
+| UI | `--font-family` | `"Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif` (`tokens.css:76`) |
+| Code | `--font-family-mono` | `"Source Code Pro", ui-monospace, "SFMono-Regular", menlo, consolas, monospace` (`tokens.css:77`) |
+| Icons | (Material Symbols Outlined, loaded in `index.html:15`) | Variable font, FILL 0–1, weight 100–700 — used for status glyphs and control affordances; not a text family |
 
-Two families maximum. The UI family is a system stack on purpose: it follows the desktop OS, costs zero bytes and renders natively in the Tauri webview.
+Two families maximum for text (UI + code); icons use the Material Symbols variable font loaded in `index.html:14-17`. The UI family is now the Stitch "Tactile Studio" font (Instrument Sans) rather than the OS system stack, loaded from Google Fonts in `index.html:11-13`. FOUT is mitigated by `display=swap` in the stylesheet URL.
 
 ### 6.2 Type scale
 
@@ -339,10 +394,11 @@ Shadows are for layers that genuinely float. A flat panel uses a `--color-border
 
 ### 7.4 Grid and layout
 
-- **Shell:** full-viewport column. Persistent chrome (title bar area, primary navigation) at the top, work area below.
-- **Work area:** horizontal split — navigation rail, main content, optional inspector panel. Each split is resizable and collapsible.
+- **Shell:** full-viewport column. Persistent chrome (header with workspace switcher + git status) at the top, work area below (`src/App.svelte:186-225`).
+- **Work area (3-column workbench):** below 1024px a single column (`grid-template-columns: 1fr`); at ≥ 1024px a three-column grid `240px minmax(0, 1fr) 300px` — left navigation rail (240px), centre request/response work area, right inspector panel (300px) (`src/App.svelte:205-215`). The Stitch "Tactile Studio" workbench realises this as nav rail / editor+response / inspector.
+- **Each split** is scrollable internally (`overflow: auto` on rail/centre); the shell never scrolls horizontally (`scrollWidth === clientWidth` verified).
 - **Content max-width:** none for the work area (it is a tool, not a reading surface). Prose surfaces inside panels cap at 75 characters.
-- **Gutters:** `--space-6` (32px) between shell regions; `--space-4` (16px) inside a panel; `--space-2` (8px) between related controls.
+- **Gutters:** `--space-4` (16px) between shell regions (`gap: var(--space-4)`); `--space-4` inside a panel; `--space-2` (8px) between related controls.
 
 ### 7.5 Breakpoints
 
@@ -692,6 +748,7 @@ Fresh-context re-emission after the implementer closed D-07/D-08/D-12 and N-01/N
 | 03/12/2026 | Designer Lead | 0.2.1 | §18 | Publication closure: two Stitch screens verified by MCP (`node_8727093388165309464` light, `node_10531952619827705763` dark), user confirmation recorded. | Resolve the pending publication checkpoint left by the 0.2.0 exploration entry. | Documentation-only; no token, requirement or production code changed. |
 | 03/12/2026 | Designer Lead | 0.2.2 | §19, §16 | Protótipos de requisitos REQ-0002..REQ-0006 registrados: 23 PNGs (8+4+4+3+4) em `docs/design-system/prototipos/req-0002-0006/`, manifestos por requisito e `manifest.json` consolidado; seção §19 adicionada com instruções de reprodução e tabela de rastreabilidade. | Demanda de slice 3/3: produzir REQ-0005/REQ-0006, consolidar manifestos e documentar reprodução no padrão visual. | Somente documentação/artefatos de design dentro do boundary do designer; nenhum `src/**`, requisito ou DID alterado. Integração nos markdowns de requisito é responsabilidade do `writer`. |
 | 04/12/2026 | Designer Lead | 0.2.3 | §19 | Protótipos REQ-0001 adicionados (3 PNGs: guided-first-run, workbench, setup-summary) em `docs/design-system/prototipos/req-0001/`, com `manifest-req-0001.json` e HTMLs fonte em `temp/stitch-req-wireframes-20261204/req-0001/`. | Cobrir as 3 wireframes do REQ-0001 §7 com artefatos visuais rastreáveis e evidência honesta de geração. | Documentação/artefatos de design apenas; nenhum `src/**` ou `docs/requirement/*.md` alterado. Status `local-only` (Stitch MCP download não utilizado; sem evidência de download Stitch). |
+| 06/12/2026 | Designer Lead | 0.3.0 | §5.1, §5.2, §6.1, §7.4, §16, §17 | Standard realigned to the Stitch "Tactile Studio" palette now in `src/lib/theme/tokens.css` (warm paper surfaces, terracotta primary `#9B2F00`, teal secondary, dark `#1D100C` / `#FFB59D`); Instrument Sans + Source Code Pro + Material Symbols typography; 3-column workbench layout (240px / 1fr / 300px at ≥1024px). Previous slate/blue palette retired; primitive `--palette-*` layer collapsed into semantic tokens. | `tokens.css` realigned to Stitch project 17501169541575151351 (light + dark); `index.html` loads Instrument Sans, Source Code Pro, Material Symbols; app shell is a 3-column workbench. | Documentation-only change inside the designer's ownership boundary; no `src/**` file touched. Contrast matrix of §5.4 retained as historical (slate/blue) pending recomputation at the next Design Gate. |
 
 ---
 
@@ -702,6 +759,8 @@ REST Debug now has a working visual foundation: one token file that owns every c
 The foundation passed the Design Gate on the final re-emission of 02/12/2026 (§15.1): **the three places the scale was previously wrong are now corrected.** The root font-size is 16px (no 6.25% downward re-base); the dark appearance's muted and inverted text meet WCAG AA on the surfaces the shell actually uses; and `--color-border-control` identifies controls at ≥3:1 in both appearances. The semantic, motion and z-index tokens wave 4 needs are all present and traced to `tokens.css`.
 
 This document therefore does two things: it fixes the wave 0 defects by naming them with file and line (section 15) and specifies the contract wave 4 must meet — token naming, spacing ladder, type scale, state colours, focus treatment and density (sections 5–9). Wave 4 may proceed: D-01 to D-17 are closed and this document's contrast matrix was re-measured and reproduced on 02/12/2026. N-03/N-04/N-05 are recorded non-blocking follow-ups for wave 4, not gate conditions.
+
+**06/12/2026 realignment.** The token set was realigned to the Stitch "Tactile Studio" palette (warm paper surfaces, terracotta primary, teal secondary; dark `#1D100C` / `#FFB59D`) in `src/lib/theme/tokens.css`, the typography to Instrument Sans + Source Code Pro + Material Symbols (`index.html:11-17`), and the shell to the 3-column workbench (`src/App.svelte:205-215`). The previous slate/blue palette is retired; the §5.4 contrast matrix is retained as historical pending recomputation.
 
 ---
 

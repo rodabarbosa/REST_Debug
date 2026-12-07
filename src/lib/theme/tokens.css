@@ -3,6 +3,10 @@
  * This is the only file allowed to carry raw colour literals: every other
  * source file must consume the semantic tokens declared here.
  *
+ * Values are aligned to the Google Stitch prototype "Tactile Studio"
+ * (project 17501169541575151351): warm paper surfaces, terracotta primary,
+ * teal secondary, on light and dark appearances.
+ *
  * The `system` appearance is not a separate block: `src/lib/theme/theme.ts`
  * resolves it to `light` or `dark` and writes the result on the
  * `data-theme` attribute of the root element.
@@ -11,75 +15,45 @@
 :root {
   color-scheme: light;
 
-  /* Palette primitives — light appearance. */
-  --palette-slate-50: #f8fafc;
-  --palette-slate-100: #f1f5f9;
-  --palette-slate-200: #e2e8f0;
-  --palette-slate-300: #cbd5e1;
-  --palette-slate-400: #94a3b8;
-  --palette-slate-500: #64748b;
-  --palette-slate-600: #475569;
-  --palette-slate-700: #334155;
-  --palette-slate-800: #1e293b;
-  --palette-slate-900: #0f172a;
-  --palette-slate-950: #020617;
-  --palette-neutral-0: #ffffff;
-  --palette-neutral-1000: #000000;
-  --palette-blue-50: #eff6ff;
-  --palette-blue-100: #dbeafe;
-  --palette-blue-500: #2f6df6;
-  --palette-blue-600: #1d5ce0;
-  --palette-blue-700: #1e49b3;
-  --palette-blue-800: #1e40af;
-  --palette-red-100: #fee2e2;
-  --palette-red-500: #dc2626;
-  --palette-red-600: #b91c1c;
-  --palette-green-100: #dcfce7;
-  --palette-green-700: #15803d;
-  --palette-green-800: #166534;
-  --palette-amber-100: #fef3c7;
-  --palette-amber-700: #b45309;
-  --palette-amber-800: #92400e;
+  /* Semantic colours — light appearance (Stitch "Claro"). */
+  --color-bg: #FFF8F6;
+  --color-surface: #FFFFFF;
+  --color-surface-raised: #FFF1ED;
+  --color-surface-sunken: #FFE9E3;
+  --color-surface-disabled: #FCE3DB;
+  --color-border: #E1BFB5;
+  --color-border-strong: #8D7168;
+  --color-border-control: #8D7168;
+  --color-border-disabled: #E1BFB5;
+  --color-text: #261814;
+  --color-text-muted: #59413A;
+  --color-text-inverted: #FFEDE8;
+  --color-text-on-accent: #FFFFFF;
+  --color-text-on-danger: #FFFFFF;
+  --color-text-disabled: #8D7168;
+  --color-accent: #9B2F00;
+  --color-accent-hover: #C2410C;
+  --color-accent-soft: #FFF1ED;
+  --color-accent-text: #9B2F00;
+  --color-danger: #BA1A1A;
+  --color-danger-hover: #93000A;
+  --color-danger-soft: #FFDAD6;
+  --color-success: #006D30;
+  --color-success-hover: #00210A;
+  --color-success-soft: #95F8A7;
+  --color-warning: #904D00;
+  --color-warning-hover: #2F1500;
+  --color-warning-soft: #FFDCC3;
+  --color-info: #0051AF;
+  --color-info-hover: #0069DE;
+  --color-info-soft: #ECF0FF;
+  --color-focus-ring: #9B2F00;
+  --color-selection: #86F2E4;
+  --color-code-bg: #FFF1ED;
+  --color-scrollbar-track: #FFF1ED;
+  --color-scrollbar-thumb: #8D7168;
 
-  /* Semantic colours — light appearance. */
-  --color-bg: var(--palette-slate-50);
-  --color-surface: var(--palette-neutral-0);
-  --color-surface-raised: var(--palette-slate-50);
-  --color-surface-sunken: var(--palette-slate-200);
-  --color-surface-disabled: var(--palette-slate-200);
-  --color-border: var(--palette-slate-200);
-  --color-border-strong: var(--palette-slate-300);
-  --color-border-control: var(--palette-slate-500);
-  --color-border-disabled: var(--palette-slate-500);
-  --color-text: var(--palette-slate-900);
-  --color-text-muted: var(--palette-slate-600);
-  --color-text-inverted: var(--palette-neutral-0);
-  --color-text-on-accent: var(--palette-neutral-0);
-  --color-text-on-danger: var(--palette-neutral-0);
-  --color-text-disabled: var(--palette-slate-400);
-  --color-accent: var(--palette-blue-500);
-  --color-accent-hover: var(--palette-blue-600);
-  --color-accent-soft: var(--palette-blue-50);
-  --color-accent-text: var(--palette-blue-700);
-  --color-danger: var(--palette-red-500);
-  --color-danger-hover: var(--palette-red-600);
-  --color-danger-soft: var(--palette-red-100);
-  --color-success: var(--palette-green-700);
-  --color-success-hover: var(--palette-green-800);
-  --color-success-soft: var(--palette-green-100);
-  --color-warning: var(--palette-amber-700);
-  --color-warning-hover: var(--palette-amber-800);
-  --color-warning-soft: var(--palette-amber-100);
-  --color-info: var(--palette-blue-700);
-  --color-info-hover: var(--palette-blue-800);
-  --color-info-soft: var(--palette-blue-50);
-  --color-focus-ring: var(--palette-slate-900);
-  --color-selection: var(--palette-blue-100);
-  --color-code-bg: var(--palette-slate-100);
-  --color-scrollbar-track: var(--palette-slate-100);
-  --color-scrollbar-thumb: var(--palette-slate-400);
-
-  /* Spacing scale — contiguous 4px ladder against the unmodified 16px root (§7.1). */
+  /* Spacing scale — 4px ladder. */
   --space-0: 0rem;
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -93,20 +67,20 @@
   --space-10: 5rem;
 
   /* Radii. */
-  --radius-sm: 0.25rem;
-  --radius-md: 0.375rem;
-  --radius-lg: 0.5rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 1rem;
   --radius-full: 9999px;
 
-  /* Typography — six-step symmetric scale (§6.2–§6.4). */
-  --font-family: system-ui, -apple-system, "Segoe UI", roboto, "Helvetica Neue", arial, sans-serif;
-  --font-family-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", menlo, consolas, monospace;
-  --font-size-xs: 0.75rem;
-  --font-size-sm: 0.8125rem;
-  --font-size-md: 0.9375rem;
-  --font-size-lg: 1.25rem;
-  --font-size-xl: 1.5rem;
-  --font-size-2xl: 2rem;
+  /* Typography — Stitch fonts. */
+  --font-family: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-family-mono: "Source Code Pro", ui-monospace, "SFMono-Regular", menlo, consolas, monospace;
+  --font-size-xs: 0.6875rem;
+  --font-size-sm: 0.75rem;
+  --font-size-md: 0.8125rem;
+  --font-size-lg: 0.875rem;
+  --font-size-xl: 1.125rem;
+  --font-size-2xl: 1.5rem;
   --font-weight-normal: 400;
   --font-weight-medium: 500;
   --font-weight-bold: 600;
@@ -120,9 +94,9 @@
   --focus-ring-width: 2px;
   --focus-ring-offset: 2px;
   --control-height-sm: 1.75rem;
-  --control-height-md: 2.25rem;
+  --control-height-md: 2rem;
   --control-height-lg: 2.75rem;
-  --duration-fast: 120ms;
+  --duration-fast: 100ms;
   --duration-normal: 200ms;
   --duration-slow: 320ms;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
@@ -138,87 +112,58 @@
   --z-toast: 1100;
   --z-tooltip: 1200;
 
-  /* Elevation — derived from the neutral ramp. */
-  --shadow-sm: 0 1px 2px color-mix(in srgb, var(--palette-slate-900) 8%, transparent);
-  --shadow-md: 0 4px 12px color-mix(in srgb, var(--palette-slate-900) 12%, transparent);
+  /* Elevation. */
+  --shadow-sm: 0 1px 2px color-mix(in srgb, #261814 8%, transparent);
+  --shadow-md: 0 4px 12px color-mix(in srgb, #261814 12%, transparent);
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  /* Palette primitives — dark appearance. */
-  --palette-slate-50: #020617;
-  --palette-slate-100: #0f172a;
-  --palette-slate-200: #1e293b;
-  --palette-slate-300: #334155;
-  --palette-slate-400: #64748b;
-  --palette-slate-500: #94a3b8;
-  --palette-slate-700: #cbd5e1;
-  --palette-slate-800: #e2e8f0;
-  --palette-slate-900: #f1f5f9;
-  --palette-slate-950: #f8fafc;
-  --palette-neutral-0: #0f172a;
-  --palette-neutral-1000: #ffffff;
-  --palette-blue-50: #172554;
-  --palette-blue-100: #1e3a8a;
-  --palette-blue-500: #60a5fa;
-  --palette-blue-600: #93c5fd;
-  --palette-blue-700: #bfdbfe;
-  --palette-blue-800: #dbeafe;
-  --palette-red-100: #450a0a;
-  --palette-red-500: #f87171;
-  --palette-red-600: #fca5a5;
-  --palette-green-100: #14532d;
-  --palette-green-500: #4ade80;
-  --palette-green-400: #86efac;
-  --palette-amber-300: #fcd34d;
-  --palette-amber-400: #fbbf24;
-  --palette-amber-950: #451a03;
+  /* Semantic colours — dark appearance (Stitch "Escuro"). */
+  --color-bg: #1D100C;
+  --color-surface: #261814;
+  --color-surface-raised: #2A1C18;
+  --color-surface-sunken: #170B08;
+  --color-surface-disabled: #352722;
+  --color-border: #59413A;
+  --color-border-strong: #A88A81;
+  --color-border-control: #A88A81;
+  --color-border-disabled: #59413A;
+  --color-text: #F7DDD6;
+  --color-text-muted: #E1BFB5;
+  --color-text-inverted: #3C2D28;
+  --color-text-on-accent: #5D1800;
+  --color-text-on-danger: #690005;
+  --color-text-disabled: #A88A81;
+  --color-accent: #FFB59D;
+  --color-accent-hover: #C2410C;
+  --color-accent-soft: #2A1C18;
+  --color-accent-text: #FFB59D;
+  --color-danger: #FFB4AB;
+  --color-danger-hover: #FFDAD6;
+  --color-danger-soft: #93000A;
+  --color-success: #79DB8D;
+  --color-success-hover: #95F8A7;
+  --color-success-soft: #005323;
+  --color-warning: #FFB77D;
+  --color-warning-hover: #FFDCC3;
+  --color-warning-soft: #6E3900;
+  --color-info: #ADC6FF;
+  --color-info-hover: #ECF0FF;
+  --color-info-soft: #0069DE;
+  --color-focus-ring: #FFB59D;
+  --color-selection: #29A195;
+  --color-code-bg: #2A1C18;
+  --color-scrollbar-track: #2A1C18;
+  --color-scrollbar-thumb: #A88A81;
 
-  /* Semantic colours — dark appearance. */
-  --color-bg: var(--palette-slate-50);
-  --color-surface: var(--palette-slate-100);
-  --color-surface-raised: var(--palette-slate-300);
-  --color-surface-sunken: var(--palette-slate-200);
-  --color-surface-disabled: var(--palette-slate-200);
-  --color-border: var(--palette-slate-200);
-  --color-border-strong: var(--palette-slate-300);
-  --color-border-control: var(--palette-slate-400);
-  --color-border-disabled: var(--palette-slate-500);
-  --color-text: var(--palette-slate-900);
-  --color-text-muted: var(--palette-slate-500);
-  --color-text-inverted: var(--palette-slate-950);
-  --color-text-on-accent: var(--palette-slate-50);
-  --color-text-on-danger: var(--palette-slate-50);
-  --color-text-disabled: var(--palette-slate-400);
-  --color-accent: var(--palette-blue-500);
-  --color-accent-hover: var(--palette-blue-600);
-  --color-accent-soft: var(--palette-blue-50);
-  --color-accent-text: var(--palette-blue-500);
-  --color-danger: var(--palette-red-500);
-  --color-danger-hover: var(--palette-red-600);
-  --color-danger-soft: var(--palette-red-100);
-  --color-success: var(--palette-green-500);
-  --color-success-hover: var(--palette-green-400);
-  --color-success-soft: var(--palette-green-100);
-  --color-warning: var(--palette-amber-400);
-  --color-warning-hover: var(--palette-amber-300);
-  --color-warning-soft: var(--palette-amber-950);
-  --color-info: var(--palette-blue-500);
-  --color-info-hover: var(--palette-blue-600);
-  --color-info-soft: var(--palette-blue-50);
-  --color-focus-ring: var(--palette-neutral-1000);
-  --color-selection: var(--palette-blue-100);
-  --color-code-bg: var(--palette-slate-200);
-  --color-scrollbar-track: var(--palette-slate-200);
-  --color-scrollbar-thumb: var(--palette-slate-400);
-
-  /* Elevation — derived from the neutral ramp. */
-  --shadow-sm: 0 1px 2px color-mix(in srgb, var(--palette-slate-50) 50%, transparent);
-  --shadow-md: 0 4px 12px color-mix(in srgb, var(--palette-slate-50) 60%, transparent);
+  /* Elevation. */
+  --shadow-sm: 0 1px 2px color-mix(in srgb, #F7DDD6 50%, transparent);
+  --shadow-md: 0 4px 12px color-mix(in srgb, #F7DDD6 60%, transparent);
 }
 
-/* Global reduced-motion contract (§9:434-446). Pure CSS: no runtime hook needed. */
+/* Global reduced-motion contract. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

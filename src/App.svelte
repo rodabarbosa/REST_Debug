@@ -1,7 +1,12 @@
 <!-- req-0001 · RF-001..RF-009 · CA-001..CA-014 — Application shell.
      The shell owns no business rule: it composes the feature components and
      binds them to the single store. Every label comes from the active catalog.
-     req-0002 · RF-010 · CA-015 — the header is extracted into WorkbenchHeader. -->
+     req-0002 · RF-010 · CA-015 — the header is extracted into WorkbenchHeader.
+
+     Layout follows the Stitch prototype "Workspace de Requisição": a fixed
+     application bar, a left rail (collections/workspaces), a flexible centre
+     (request editor over response viewer) and a right rail (docs/tests/
+     history, debug console and version control). -->
 <script lang="ts">
   import { onMount } from "svelte";
   import { applyDocumentLocale, createTranslator, translateError } from "./lib/i18n";
@@ -95,11 +100,19 @@
   {/if}
 
   <div class="shell__grid">
-    <WorkspaceSwitcher {t} />
-    <RequestEditor {t} />
-    <ResponseViewer {t} />
-    <DebugConsole {t} />
-    <GitPanel {t} />
+    <aside class="shell__rail shell__rail--left" aria-label={t("workspace.title")}>
+      <WorkspaceSwitcher {t} />
+    </aside>
+
+    <section class="shell__center" aria-label={t("request.title")}>
+      <RequestEditor {t} />
+      <ResponseViewer {t} />
+    </section>
+
+    <aside class="shell__rail shell__rail--right" aria-label={t("debug.title")}>
+      <DebugConsole {t} />
+      <GitPanel {t} />
+    </aside>
   </div>
 
   {#if !appStore.result}
@@ -111,11 +124,11 @@
   .shell {
     display: flex;
     flex-direction: column;
-    gap: var(--space-5);
+    gap: var(--space-3);
     height: 100dvh;
     min-height: 0;
     overflow: hidden;
-    padding: var(--space-6);
+    padding: var(--space-4);
     background-color: var(--color-bg);
     color: var(--color-text);
   }
@@ -124,6 +137,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-2);
+    flex-shrink: 0;
   }
 
   .shell__nav-item,
@@ -166,38 +180,43 @@
     border-radius: var(--radius-md);
     background-color: var(--color-danger-soft);
     color: var(--color-text);
-  }
-
-  .shell__nav,
-  .shell__error {
     flex-shrink: 0;
   }
 
-  /* Below 1024px one full-width column keeps panel content from overflowing;
-     vertical scrolling then lives in the grid, never in the document body. */
   .shell__grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    align-items: start;
+    grid-template-columns: 1fr;
     gap: var(--space-4);
     flex: 1;
     min-height: 0;
-    overflow-y: auto;
+    overflow: hidden;
   }
 
-  .shell__grid > :global(*) {
+  .shell__rail,
+  .shell__center {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
     min-width: 0;
+    min-height: 0;
+    overflow: auto;
   }
 
   @media (min-width: 1024px) {
     .shell__grid {
-      grid-template-columns: repeat(auto-fit, minmax(var(--space-10), 1fr));
+      grid-template-columns: 240px minmax(0, 1fr) 300px;
+      overflow: hidden;
+    }
+
+    .shell__rail,
+    .shell__center {
+      overflow: auto;
     }
   }
 
   .shell__empty {
     flex-shrink: 0;
-    padding: var(--space-6);
+    padding: var(--space-4);
     border: var(--border-width) dashed var(--color-border-control);
     border-radius: var(--radius-lg);
     background-color: var(--color-surface);
